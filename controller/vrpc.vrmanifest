@@ -1,0 +1,19 @@
+{
+  "source": "builtin",
+  "applications": [
+    {
+      "app_key": "com.vrpc.performancecontroller.beta",
+      "launch_type": "binary",
+      "binary_path_windows": "VRPC.exe",
+      "binary_path_linux": "VRPC",
+      "arguments": "--steamvr-autostart",
+      "is_dashboard_overlay": true,
+      "strings": {
+        "en_us": {
+          "name": "VR Performance Controller Beta",
+          "description": "Automatic SteamVR performance and resolution controller"
+        }
+      }
+    }
+  ]
+}

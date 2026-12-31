@@ -1,0 +1,68 @@
+# ============================================================
+# VRPC - Git Ignore
+# ============================================================
+
+# CMake build directories
+build/
+build-*/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+
+# Visual Studio
+.vs/
+.vscode/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+
+# C++ build outputs
+*.obj
+*.o
+*.pdb
+*.ilk
+*.idb
+*.ipch
+*.pch
+*.tlog
+*.lastbuildstate
+*.exe
+*.dll
+*.lib
+
+# .NET / Avalonia
+**/bin/
+**/obj/
+**/publish/
+publish/
+*.deps.json
+*.runtimeconfig.json
+
+# NuGet
+packages/
+*.nupkg
+
+# Runtime-generated data
+**/runtime/
+**/telemetry.json
+**/controller_settings.json
+**/metric_layout.json
+**/setup_state.json
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.bak
+*.cache
+*.swp
+
+# OS files
+Thumbs.db
+.DS_Store
+desktop.ini

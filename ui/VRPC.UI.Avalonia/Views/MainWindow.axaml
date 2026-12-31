@@ -1,0 +1,3993 @@
+<Window
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:vm="using:VRPC.UI.Avalonia.ViewModels"
+    xmlns:models="using:VRPC.UI.Avalonia.Models"
+    xmlns:controls="using:VRPC.UI.Avalonia.Controls"
+    xmlns:primitives="using:Avalonia.Controls.Primitives"
+    x:Class="VRPC.UI.Avalonia.Views.MainWindow"
+    x:DataType="vm:MainWindowViewModel"
+    Width="460"
+    Height="500"
+    MinWidth="420"
+    MinHeight="480"
+    Title="VR Performance Controller">
+
+    <Window.Resources>
+        <SolidColorBrush
+            x:Key="WindowBackgroundBrush"
+            Color="#111116"/>
+
+        <SolidColorBrush
+            x:Key="GlassBorderBrush"
+            Color="#665C6270"/>
+
+        <SolidColorBrush
+            x:Key="MutedTextBrush"
+            Color="#B8C0CAD5"/>
+
+        <LinearGradientBrush
+            x:Key="GlassPanelBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop
+                Color="#FF4B4D59"
+                Offset="0"/>
+
+            <GradientStop
+                Color="#FF383A45"
+                Offset="0.08"/>
+
+            <GradientStop
+                Color="#FF30323C"
+                Offset="0.38"/>
+
+            <GradientStop
+                Color="#FF242630"
+                Offset="0.52"/>
+
+            <GradientStop
+                Color="#FF191B24"
+                Offset="0.88"/>
+
+            <GradientStop
+                Color="#FF13151D"
+                Offset="1"/>
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="GreenMetricBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF83FFB4" Offset="0"/>
+            <GradientStop Color="#FF43E98B" Offset="0.12"/>
+            <GradientStop Color="#FF25C96D" Offset="0.42"/>
+            <GradientStop Color="#FF169F55" Offset="0.58"/>
+            <GradientStop Color="#FF08743D" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- Brighter green slider fill -->
+        <LinearGradientBrush
+            x:Key="GreenSliderBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop
+                Color="#FF83FFB3"
+                Offset="0"/>
+
+            <GradientStop
+                Color="#FF43EA88"
+                Offset="0.20"/>
+
+            <GradientStop
+                Color="#FF25CB6C"
+                Offset="0.47"/>
+
+            <GradientStop
+                Color="#FF16A653"
+                Offset="0.53"/>
+
+            <GradientStop
+                Color="#FF0B7C3D"
+                Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="BlueMetricBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF9AEAFF" Offset="0"/>
+            <GradientStop Color="#FF54CFFF" Offset="0.12"/>
+            <GradientStop Color="#FF249FD8" Offset="0.42"/>
+            <GradientStop Color="#FF1476AF" Offset="0.58"/>
+            <GradientStop Color="#FF075686" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="PurpleMetricBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FFF3A0FF" Offset="0"/>
+            <GradientStop Color="#FFD96AF3" Offset="0.12"/>
+            <GradientStop Color="#FFB63AD7" Offset="0.42"/>
+            <GradientStop Color="#FF8D24AD" Offset="0.58"/>
+            <GradientStop Color="#FF631579" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="GreenButtonBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF4EDC85" Offset="0"/>
+
+            <GradientStop Color="#FF2DAF61" Offset="0.15"/>
+
+            <GradientStop Color="#FF218C4C" Offset="0.48"/>
+
+            <GradientStop Color="#FF126B37" Offset="0.52"/>
+
+            <GradientStop Color="#FF0B562B" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- Gray gradient for temporarily disabled Apply buttons -->
+        <LinearGradientBrush
+            x:Key="WaitingButtonBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF8B909B" Offset="0"/>
+            <GradientStop Color="#FF737985" Offset="0.15"/>
+            <GradientStop Color="#FF626874" Offset="0.38"/>
+            <GradientStop Color="#FF4B515D" Offset="0.62"/>
+            <GradientStop Color="#FF343944" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="SettingsSidebarBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF30343F" Offset="0"/>
+
+            <GradientStop Color="#F6222630" Offset="0.15"/>
+
+            <GradientStop Color="#F6171B24" Offset="0.55"/>
+
+            <GradientStop Color="#F60D1119" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <LinearGradientBrush
+            x:Key="GlassButtonBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop
+                Color="#FF5A5E6D"
+                Offset="0"/>
+
+            <GradientStop
+                Color="#FF424653"
+                Offset="0.15"/>
+
+            <GradientStop
+                Color="#FF303440"
+                Offset="0.48"/>
+
+            <GradientStop
+                Color="#FF242832"
+                Offset="0.52"/>
+
+            <GradientStop
+                Color="#FF171A23"
+                Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- Translucent background for the mode help button -->
+        <LinearGradientBrush
+            x:Key="ModeHelpButtonBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#805A5E6D" Offset="0"/>
+            <GradientStop Color="#80424653" Offset="0.15"/>
+            <GradientStop Color="#80303440" Offset="0.48"/>
+            <GradientStop Color="#80242832" Offset="0.52"/>
+            <GradientStop Color="#80171A23" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <DropShadowEffect
+            x:Key="MetricTextShadow"
+            Color="#F0000000"
+            BlurRadius="3"
+            OffsetX="1"
+            OffsetY="1"
+            Opacity="0.95"/>
+
+        <!-- Setup screen background -->
+        <LinearGradientBrush
+            x:Key="SetupBackgroundBrush"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop
+                Color="#FF30343F"
+                Offset="0"/>
+
+            <GradientStop
+                Color="#FF252A35"
+                Offset="0.15"/>
+
+            <GradientStop
+                Color="#FF191E29"
+                Offset="0.50"/>
+
+            <GradientStop
+                Color="#FF10141D"
+                Offset="0.85"/>
+
+            <GradientStop
+                Color="#FF0B0E15"
+                Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- ====================================================== -->
+        <!-- Shared glass toggle resources -->
+        <!-- ====================================================== -->
+
+        <SolidColorBrush
+            x:Key="ToggleSwitchContainerBackground"
+            Color="Transparent"/>
+
+        <!-- OFF-state track -->
+        <LinearGradientBrush
+            x:Key="ToggleSwitchFillOff"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF646977" Offset="0"/>
+            <GradientStop Color="#FF424653" Offset="0.45"/>
+            <GradientStop Color="#FF292D38" Offset="0.55"/>
+            <GradientStop Color="#FF171A23" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- ON-state track -->
+        <LinearGradientBrush
+            x:Key="ToggleSwitchFillOn"
+            StartPoint="50%,0%"
+            EndPoint="50%,100%">
+
+            <GradientStop Color="#FF69E9A1" Offset="0"/>
+            <GradientStop Color="#FF35BA70" Offset="0.45"/>
+            <GradientStop Color="#FF167E47" Offset="0.55"/>
+            <GradientStop Color="#FF0B4F2D" Offset="1"/>
+
+        </LinearGradientBrush>
+
+        <!-- Track borders -->
+        <SolidColorBrush
+            x:Key="ToggleSwitchStrokeOff"
+            Color="#FFA0A8B7"/>
+
+        <SolidColorBrush
+            x:Key="ToggleSwitchStrokeOn"
+            Color="#FF8FFFC0"/>
+
+        <!-- Knobs -->
+        <SolidColorBrush
+            x:Key="ToggleSwitchKnobFillOff"
+            Color="#FFE0E5EE"/>
+
+        <SolidColorBrush
+            x:Key="ToggleSwitchKnobFillOn"
+            Color="#FFFFFFFF"/>
+
+    </Window.Resources>
+
+    <Window.Styles>
+        <Style Selector="Border.glass">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassPanelBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#806F7585"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="8"/>
+
+            <Setter
+                Property="Padding"
+                Value="12"/>
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 3 10 0 #70000000,
+                    inset 0 1 0 0 #45FFFFFF,
+                    inset 0 -2 4 0 #80000000"/>
+
+        </Style>
+
+        <Style Selector="Border.settingCard">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassPanelBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#806F7585"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="8"/>
+
+            <Setter
+                Property="Padding"
+                Value="12"/>
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 3 10 0 #70000000,
+                    inset 0 1 0 0 #60FFFFFF,
+                    inset 0 -2 4 0 #80000000"/>
+
+        </Style>
+
+        <Style Selector="Button.closeButton">
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassPanelBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="{StaticResource GlassBorderBrush}"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="5"/>
+
+            <Setter
+                Property="FontSize"
+                Value="18"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+        </Style>
+
+        <Style Selector="TextBlock.sectionLabel">
+            <Setter
+                Property="FontSize"
+                Value="10"/>
+
+            <Setter
+                Property="FontWeight"
+                Value="SemiBold"/>
+
+            <Setter
+                Property="Foreground"
+                Value="{StaticResource MutedTextBrush}"/>
+
+            <Setter
+                Property="LetterSpacing"
+                Value="0.8"/>
+        </Style>
+
+        <Style Selector="Button.glassButton">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A08D96A8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="Padding"
+                Value="12,7"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True"
+                        BoxShadow="0 2 6 0 #80000000,
+                                inset 0 1 0 0 #65FFFFFF,
+                                inset 0 -2 3 0 #80000000">
+
+                        <Grid>
+
+                            <!-- Glossy upper reflection -->
+                            <Border
+                                Height="16"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False">
+
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="50%,0%"
+                                        EndPoint="50%,100%">
+
+                                        <GradientStop
+                                            Color="#45FFFFFF"
+                                            Offset="0"/>
+
+                                        <GradientStop
+                                            Color="#15FFFFFF"
+                                            Offset="0.6"/>
+
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="1"/>
+
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Button content -->
+                            <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Margin="{TemplateBinding Padding}"/>
+
+                        </Grid>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter>
+
+        </Style>
+
+        <Style Selector="Button.primaryButton">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GreenButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF66DE94"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="FontWeight"
+                Value="SemiBold"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        BoxShadow="0 2 5 0 #80000000,
+                                inset 0 1 0 0 #70FFFFFF,
+                                inset 0 -2 3 0 #70000000"
+                        ClipToBounds="True">
+
+                        <Grid>
+
+                            <!-- Gloss reflection -->
+                            <Border
+                                Height="14"
+                                VerticalAlignment="Top"
+                                Background="#18FFFFFF"
+                                IsHitTestVisible="False"/>
+
+                            <!-- Button content -->
+                            <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Margin="{TemplateBinding Padding}"/>
+
+                        </Grid>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter>
+
+        </Style>
+
+        <!-- Apply button while processing a request -->
+        <Style Selector="Button.primaryButton.waiting">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource WaitingButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF9299A6"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="Opacity"
+                Value="1"/>
+
+        </Style>
+
+        <!-- Keep the waiting appearance when disabled -->
+        <Style Selector="Button.primaryButton.waiting:disabled">
+
+            <Setter
+                Property="Opacity"
+                Value="1"/>
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource WaitingButtonBrush}"/>
+
+        </Style>
+
+        <!-- Pulsing yellow overlay for paused controller -->
+        <Style Selector="Border.pausedPulse">
+
+            <Setter
+                Property="Background"
+                Value="#FFFFD85A"/>
+
+            <Setter
+                Property="Opacity"
+                Value="0"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="4"/>
+
+            <Setter
+                Property="IsHitTestVisible"
+                Value="False"/>
+
+            <Style.Animations>
+
+                <Animation
+                    Duration="0:0:1"
+                    IterationCount="Infinite"
+                    PlaybackDirection="Alternate"
+                    Easing="SineEaseInOut">
+
+                    <KeyFrame Cue="0%">
+                        <Setter
+                            Property="Opacity"
+                            Value="0"/>
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+                        <Setter
+                            Property="Opacity"
+                            Value="0.45"/>
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+        </Style>
+
+        <!-- Pulsing gray background while waiting for SteamVR -->
+        <Style Selector="Border.steamVrWaitingPulse">
+
+            <Setter
+                Property="Background"
+                Value="#FFB1B7C2"/>
+
+            <Setter
+                Property="Opacity"
+                Value="0"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="5"/>
+
+            <Setter
+                Property="IsHitTestVisible"
+                Value="False"/>
+
+            <Style.Animations>
+
+                <Animation
+                    Duration="0:0:1"
+                    IterationCount="Infinite"
+                    PlaybackDirection="Alternate"
+                    Easing="SineEaseInOut">
+
+                    <KeyFrame Cue="0%">
+                        <Setter
+                            Property="Opacity"
+                            Value="0"/>
+                    </KeyFrame>
+
+                    <KeyFrame Cue="100%">
+                        <Setter
+                            Property="Opacity"
+                            Value="0.80"/>
+                    </KeyFrame>
+
+                </Animation>
+
+            </Style.Animations>
+        </Style>
+
+        <Style Selector="TextBlock.shadowText">
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="FontWeight"
+                Value="SemiBold"/>
+
+            <Setter
+                Property="Effect"
+                Value="{StaticResource MetricTextShadow}"/>
+        </Style>
+
+        <Style Selector="ProgressBar.metricProgress">
+            <Setter
+                Property="Height"
+                Value="34"/>
+
+            <Setter
+                Property="MinHeight"
+                Value="34"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+            <Setter
+                Property="Background"
+                Value="#A51B1D24"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#806B7280"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="5"/>
+
+            <Setter
+                Property="HorizontalAlignment"
+                Value="Stretch"/>
+
+            <Setter
+                Property="VerticalAlignment"
+                Value="Stretch"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True">
+
+                        <Grid>
+
+                            <!-- Colored progress fill -->
+                            <Border
+                                x:Name="PART_Indicator"
+                                Background="{TemplateBinding Foreground}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                HorizontalAlignment="Left"
+                                VerticalAlignment="Stretch"/>
+
+                            <!-- Upper glossy reflection -->
+                            <Border
+                                Height="14"
+                                VerticalAlignment="Top"
+                                CornerRadius="5,5,0,0"
+                                IsHitTestVisible="False">
+
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="50%,0%"
+                                        EndPoint="50%,100%">
+
+                                        <GradientStop
+                                            Color="#55FFFFFF"
+                                            Offset="0"/>
+
+                                        <GradientStop
+                                            Color="#20FFFFFF"
+                                            Offset="0.5"/>
+
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="1"/>
+
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Recessed shadow -->
+                            <Border
+                                Background="Transparent"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                BoxShadow="inset 0 2 4 0 #90000000,
+                                        inset 0 -1 0 0 #35FFFFFF"
+                                IsHitTestVisible="False"/>
+
+                        </Grid>
+                    </Border>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- Green progress fill underneath slider handle -->
+        <Style Selector="ProgressBar.sliderFill">
+
+            <Setter
+                Property="Height"
+                Value="8"/>
+
+            <Setter
+                Property="Background"
+                Value="Transparent"/>
+
+            <Setter
+                Property="Foreground"
+                Value="{StaticResource GreenSliderBrush}"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="0"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+            <Setter
+                Property="IsHitTestVisible"
+                Value="False"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+
+                    <Grid
+                        Background="Transparent"
+                        ClipToBounds="True">
+
+                        <Border
+                            x:Name="PART_Indicator"
+                            Background="{TemplateBinding Foreground}"
+                            CornerRadius="4"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Stretch"
+                            BoxShadow="inset 0 1 2 0 #70FFFFFF,
+                                    inset 0 -2 3 0 #80000000"/>
+
+                    </Grid>
+
+                </ControlTemplate>
+            </Setter>
+
+        </Style>
+
+        <Style Selector="Slider.vrSlider">
+            <Setter
+                Property="Height"
+                Value="44"/>
+
+            <Setter
+                Property="MinHeight"
+                Value="44"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+            <Setter
+                Property="VerticalAlignment"
+                Value="Center"/>
+
+            <Setter
+                Property="ClipToBounds"
+                Value="False"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid
+                        Height="44"
+                        ClipToBounds="False">
+
+                        <!-- Glass slider rail -->
+                        <Border
+                            Height="8"
+                            Margin="8,0"
+                            CornerRadius="4"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            BorderBrush="#809EA5B3"
+                            BorderThickness="1"
+                            BoxShadow="inset 0 1 3 0 #B0000000">
+
+                            <Border.Background>
+
+                                <LinearGradientBrush
+                                    StartPoint="50%,0%"
+                                    EndPoint="50%,100%">
+
+                                    <GradientStop
+                                        Color="#FF798491"
+                                        Offset="0"/>
+
+                                    <GradientStop
+                                        Color="#FF4B5562"
+                                        Offset="0.45"/>
+
+                                    <GradientStop
+                                        Color="#FF303743"
+                                        Offset="0.55"/>
+
+                                    <GradientStop
+                                        Color="#FF171C24"
+                                        Offset="1"/>
+
+                                </LinearGradientBrush>
+
+                            </Border.Background>
+                        </Border>
+
+                        <!-- Dynamic green fill -->
+                        <ProgressBar
+                            Classes="sliderFill"
+                            Height="8"
+                            Margin="8,0"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Center"
+                            Minimum="{TemplateBinding Minimum}"
+                            Maximum="{TemplateBinding Maximum}"
+                            Value="{TemplateBinding Value}"
+                            IsHitTestVisible="False"/>
+
+                        <primitives:Track
+                            x:Name="PART_Track"
+                            Height="44"
+                            Margin="0"
+                            ClipToBounds="False"
+                            Minimum="{TemplateBinding Minimum}"
+                            Maximum="{TemplateBinding Maximum}"
+                            Value="{TemplateBinding Value}"
+                            Orientation="Horizontal"
+                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+
+                            <primitives:Track.DecreaseButton>
+
+                                <Button
+                                    x:Name="PART_DecreaseButton"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="0"/>
+
+                            </primitives:Track.DecreaseButton>
+
+                            <primitives:Track.IncreaseButton>
+                                <Button
+                                    x:Name="PART_IncreaseButton"
+                                    Background="Transparent"
+                                    BorderThickness="0"
+                                    Padding="0"/>
+                            </primitives:Track.IncreaseButton>
+
+                            <primitives:Track.Thumb>
+                                <primitives:Thumb
+                                    Width="40"
+                                    Height="40"
+                                    MinWidth="40"
+                                    MinHeight="40"
+                                    ClipToBounds="False">
+
+                                    <primitives:Thumb.Template>
+                                        <ControlTemplate>
+
+                                            <Grid
+                                                Width="40"
+                                                Height="40"
+                                                ClipToBounds="False">
+
+                                                <!-- Dark outer circular handle -->
+                                                <Border
+                                                    Width="36"
+                                                    Height="36"
+                                                    CornerRadius="18"
+                                                    BorderBrush="#FF9CF5BA"
+                                                    BorderThickness="1"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    BoxShadow="0 2 5 0 #90000000,
+                                                            inset 0 1 2 0 #60FFFFFF,
+                                                            inset 0 -3 4 0 #80000000">
+
+                                                    <Border.Background>
+                                                        <LinearGradientBrush
+                                                            StartPoint="50%,0%"
+                                                            EndPoint="50%,100%">
+
+                                                            <GradientStop
+                                                                Color="#FF414955"
+                                                                Offset="0"/>
+
+                                                            <GradientStop
+                                                                Color="#FF2B303A"
+                                                                Offset="0.35"/>
+
+                                                            <GradientStop
+                                                                Color="#FF1C2028"
+                                                                Offset="0.55"/>
+
+                                                            <GradientStop
+                                                                Color="#FF10141B"
+                                                                Offset="1"/>
+
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+
+                                                <!-- Bright green center -->
+                                                <Border
+                                                    Width="19"
+                                                    Height="19"
+                                                    CornerRadius="10"
+                                                    HorizontalAlignment="Center"
+                                                    VerticalAlignment="Center"
+                                                    BorderBrush="#FF68EFA0"
+                                                    BorderThickness="1"
+                                                    BoxShadow="0 0 5 0 #8040FF80,
+                                                            inset 0 1 1 0 #70FFFFFF">
+
+                                                    <Border.Background>
+                                                        <LinearGradientBrush
+                                                            StartPoint="50%,0%"
+                                                            EndPoint="50%,100%">
+
+                                                            <GradientStop
+                                                                Color="#FF49ED8D"
+                                                                Offset="0"/>
+
+                                                            <GradientStop
+                                                                Color="#FF1CCB67"
+                                                                Offset="0.45"/>
+
+                                                            <GradientStop
+                                                                Color="#FF0C9148"
+                                                                Offset="1"/>
+
+                                                        </LinearGradientBrush>
+                                                    </Border.Background>
+                                                </Border>
+
+                                            </Grid>
+                                        </ControlTemplate>
+                                    </primitives:Thumb.Template>
+
+                                </primitives:Thumb>
+                            </primitives:Track.Thumb>
+                        </primitives:Track>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <Style Selector="ComboBox.glassCombo">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A0788294"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+        </Style>
+
+        <Style Selector="Border.helpBadge">
+
+            <Setter
+                Property="Width"
+                Value="28"/>
+
+            <Setter
+                Property="Height"
+                Value="28"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="14"/>
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#B099A5B8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 2 4 0 #70000000,
+                    inset 0 1 0 0 #65FFFFFF,
+                    inset 0 -2 3 0 #70000000"/>
+
+        </Style>
+
+        <Style Selector="Expander.glassExpander">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A08D96A8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+        </Style>
+
+        <!-- Style the Expander's actual header -->
+        <Style Selector="Expander.glassExpander /template/ ToggleButton">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A08D96A8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="MinHeight"
+                Value="32"/>
+
+            <Setter
+                Property="Height"
+                Value="32"/>
+
+            <Setter
+                Property="Padding"
+                Value="10,0"/>
+
+        </Style>
+
+        <!-- Style the header's background element -->
+        <Style Selector="Expander.glassExpander /template/ ToggleButton /template/ Border#ToggleButtonBackground">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A08D96A8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="BoxShadow"
+                Value="0 2 6 0 #80000000,
+                    inset 0 1 0 0 #65FFFFFF,
+                    inset 0 -2 3 0 #80000000"/>
+
+        </Style>
+
+        <Style Selector="Expander.glassExpander /template/ ToggleButton:pointerover /template/ Border#ToggleButtonBackground">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFD0D8E6"/>
+
+        </Style>
+
+        <Style Selector="ToggleSwitch.glassToggle">
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="Background"
+                Value="Transparent"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="0"/>
+
+        </Style>
+
+        <Style Selector="Button.glassButton:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFD0D8E6"/>
+
+        </Style>
+
+        <Style Selector="Button.primaryButton:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFAAFFD0"/>
+
+        </Style>
+
+        <!-- Inline preset selection list -->
+        <Style Selector="ListBox.presetList">
+
+            <Setter
+                Property="Background"
+                Value="#D0181B24"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#806F7585"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+        </Style>
+
+        <!-- Individual preset options -->
+        <Style Selector="ListBox.presetList ListBoxItem">
+
+            <Setter
+                Property="MinHeight"
+                Value="36"/>
+
+            <Setter
+                Property="Padding"
+                Value="8,6"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="5"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+        </Style>
+
+        <!-- Selected preset -->
+        <Style Selector="ListBox.presetList ListBoxItem:selected">
+
+            <Setter
+                Property="Background"
+                Value="#80458B68"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF70DD9E"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+        </Style>
+
+        <!-- Hovered preset -->
+        <Style Selector="ListBox.presetList ListBoxItem:pointerover">
+
+            <Setter
+                Property="Background"
+                Value="#60505A69"/>
+
+        </Style>
+
+        <!-- Small glossy circular help button -->
+        <Style Selector="ToggleButton.modeHelpButton">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource ModeHelpButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#50788294"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="12"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="HorizontalContentAlignment"
+                Value="Center"/>
+
+            <Setter
+                Property="VerticalContentAlignment"
+                Value="Center"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True"
+                        BoxShadow="0 1 3 0 #70000000,
+                                inset 0 1 0 0 #55FFFFFF,
+                                inset 0 -2 3 0 #70000000">
+
+                        <Grid>
+
+                            <!-- Glossy upper reflection -->
+                            <Border
+                                Height="10"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False">
+
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="50%,0%"
+                                        EndPoint="50%,100%">
+
+                                        <GradientStop
+                                            Color="#40FFFFFF"
+                                            Offset="0"/>
+
+                                        <GradientStop
+                                            Color="#15FFFFFF"
+                                            Offset="0.5"/>
+
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="1"/>
+
+                                    </LinearGradientBrush>
+                                </Border.Background>
+
+                            </Border>
+
+                            <!-- Help button content -->
+                            <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Margin="{TemplateBinding Padding}"/>
+
+                        </Grid>
+
+                    </Border>
+
+                </ControlTemplate>
+            </Setter>
+
+        </Style>
+
+        <!-- Brighten the border when hovered -->
+        <Style Selector="ToggleButton.modeHelpButton:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFB0BAC9"/>
+
+        </Style>
+
+        <!-- Slightly darken the border when pressed -->
+        <Style Selector="ToggleButton.modeHelpButton:pressed">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF657181"/>
+
+        </Style>
+
+        <!-- Compact glossy numeric inputs -->
+        <Style Selector="NumericUpDown.compactNumber">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#A08D96A8"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="FontSize"
+                Value="14"/>
+
+            <Setter
+                Property="Padding"
+                Value="8,0,3,0"/>
+
+            <Setter
+                Property="MinWidth"
+                Value="0"/>
+
+            <Setter
+                Property="Height"
+                Value="28"/>
+
+            <Setter
+                Property="VerticalContentAlignment"
+                Value="Center"/>
+
+        </Style>
+
+        <!-- Narrow the spinner buttons -->
+        <Style Selector="NumericUpDown.compactNumber /template/ ButtonSpinner /template/ RepeatButton">
+
+            <Setter
+                Property="Width"
+                Value="20"/>
+
+            <Setter
+                Property="MinWidth"
+                Value="0"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+        </Style>
+
+        <!-- Metric replacement buttons -->
+        <Style Selector="Button.metricPickerButton">
+
+            <Setter
+                Property="Height"
+                Value="44"/>
+
+            <Setter
+                Property="MinWidth"
+                Value="0"/>
+
+            <Setter
+                Property="Padding"
+                Value="4,0"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="6"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="FontSize"
+                Value="15"/>
+
+            <Setter
+                Property="FontWeight"
+                Value="SemiBold"/>
+
+            <Setter
+                Property="HorizontalAlignment"
+                Value="Stretch"/>
+
+            <Setter
+                Property="HorizontalContentAlignment"
+                Value="Center"/>
+
+            <Setter
+                Property="VerticalContentAlignment"
+                Value="Center"/>
+
+            <Setter Property="Template">
+                <ControlTemplate>
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        ClipToBounds="True"
+                        BoxShadow="0 2 5 0 #70000000,
+                                inset 0 1 2 0 #45FFFFFF,
+                                inset 0 -2 3 0 #70000000">
+
+                        <Grid>
+
+                            <!-- Subtle glossy reflection -->
+                            <Border
+                                Height="18"
+                                VerticalAlignment="Top"
+                                Background="#18FFFFFF"
+                                IsHitTestVisible="False"/>
+
+                            <ContentPresenter
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Margin="4,0"/>
+
+                        </Grid>
+                    </Border>
+
+                </ControlTemplate>
+            </Setter>
+
+        </Style>
+
+        <!-- Estimated Framerate: Green -->
+        <Style Selector="Button.metricPickerButton.fps">
+
+            <Setter
+                Property="Background"
+                Value="#70306343"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF52E98B"/>
+
+        </Style>
+
+        <!-- GPU Budget: Blue -->
+        <Style Selector="Button.metricPickerButton.gpu">
+
+            <Setter
+                Property="Background"
+                Value="#70204465"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF54CFFF"/>
+
+        </Style>
+
+        <!-- Resolution: Purple -->
+        <Style Selector="Button.metricPickerButton.resolution">
+
+            <Setter
+                Property="Background"
+                Value="#704B275E"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFD96AF3"/>
+
+        </Style>
+
+        <!-- VRAM Usage: Red -->
+        <Style Selector="Button.metricPickerButton.vram">
+
+            <Setter
+                Property="Background"
+                Value="#703D151B"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFFF4560"/>
+
+        </Style>
+
+        <!-- Resolution Scale: Dark Blue -->
+        <Style Selector="Button.metricPickerButton.scale">
+
+            <Setter
+                Property="Background"
+                Value="#70121E42"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF527DE8"/>
+
+        </Style>
+
+        <!-- Estimated VRAM Limit: Dark Green -->
+        <Style Selector="Button.metricPickerButton.vramLimit">
+
+            <Setter
+                Property="Background"
+                Value="#7010241B"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF38A66C"/>
+
+        </Style>
+
+        <!-- Highlight metric buttons on hover -->
+        <Style Selector="Button.metricPickerButton.fps:pointerover">
+            <Setter
+                Property="BorderBrush"
+                Value="#FF9CFFC1"/>
+        </Style>
+
+        <Style Selector="Button.metricPickerButton.gpu:pointerover">
+            <Setter
+                Property="BorderBrush"
+                Value="#FF9AEAFF"/>
+        </Style>
+
+        <Style Selector="Button.metricPickerButton.resolution:pointerover">
+            <Setter
+                Property="BorderBrush"
+                Value="#FFF3A0FF"/>
+        </Style>
+
+        <!-- VRAM Usage hover -->
+        <Style Selector="Button.metricPickerButton.vram:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FFFF8798"/>
+
+        </Style>
+
+        <!-- Resolution Scale hover -->
+        <Style Selector="Button.metricPickerButton.scale:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF8FAAFF"/>
+
+        </Style>
+
+        <!-- Resolution Boundary hover -->
+        <Style Selector="Button.metricPickerButton.vramLimit:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF65D99A"/>
+
+        </Style>
+
+        <!-- ====================================================== -->
+        <!-- Setup preset selection -->
+        <!-- ====================================================== -->
+
+        <Style Selector="ListBox.setupPresetList">
+
+            <Setter
+                Property="Background"
+                Value="Transparent"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="0"/>
+
+            <Setter
+                Property="Padding"
+                Value="0"/>
+
+        </Style>
+
+        <Style Selector="ListBox.setupPresetList ListBoxItem">
+
+            <Setter
+                Property="Background"
+                Value="{StaticResource GlassButtonBrush}"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#806F7585"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="1"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="7"/>
+
+            <Setter
+                Property="Padding"
+                Value="12,10"/>
+
+            <Setter
+                Property="Margin"
+                Value="0,0,0,8"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+        </Style>
+
+        <!-- Selected setup preset -->
+        <Style Selector="ListBox.setupPresetList ListBoxItem:selected">
+
+            <Setter
+                Property="Background"
+                Value="#70407858"/>
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF52E98B"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="2"/>
+
+        </Style>
+
+        <!-- Hover -->
+        <Style Selector="ListBox.setupPresetList ListBoxItem:pointerover">
+
+            <Setter
+                Property="BorderBrush"
+                Value="#FF9CFFC1"/>
+
+        </Style>
+
+        <!-- ====================================================== -->
+        <!-- Metric options bar buttons -->
+        <!-- ====================================================== -->
+
+        <Style Selector="Button.metricOption">
+
+            <Setter
+                Property="Background"
+                Value="Transparent"/>
+
+            <Setter
+                Property="BorderThickness"
+                Value="0"/>
+
+            <Setter
+                Property="CornerRadius"
+                Value="0"/>
+
+            <Setter
+                Property="Padding"
+                Value="3,0"/>
+
+            <Setter
+                Property="MinWidth"
+                Value="0"/>
+
+            <Setter
+                Property="Foreground"
+                Value="White"/>
+
+            <Setter
+                Property="HorizontalAlignment"
+                Value="Stretch"/>
+
+            <Setter
+                Property="VerticalAlignment"
+                Value="Stretch"/>
+
+            <Setter
+                Property="HorizontalContentAlignment"
+                Value="Center"/>
+
+            <Setter
+                Property="VerticalContentAlignment"
+                Value="Center"/>
+
+            <!-- Simple button template without individual shadows -->
+            <Setter Property="Template">
+
+                <ControlTemplate>
+
+                    <Border
+                        Background="{TemplateBinding Background}"
+                        ClipToBounds="True">
+
+                        <ContentPresenter
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            HorizontalContentAlignment="Center"
+                            VerticalContentAlignment="Center"/>
+
+                    </Border>
+
+                </ControlTemplate>
+
+            </Setter>
+
+        </Style>
+
+        <!-- Subtle highlight on hover -->
+        <Style Selector="Button.metricOption:pointerover">
+
+            <Setter
+                Property="Background"
+                Value="#30FFFFFF"/>
+
+        </Style>
+
+        <!-- Slightly brighter when pressed -->
+        <Style Selector="Button.metricOption:pressed">
+
+            <Setter
+                Property="Background"
+                Value="#45000000"/>
+
+        </Style>
+    </Window.Styles>
+
+    <Window.DataTemplates>
+
+        <DataTemplate DataType="models:MetricBarItem">
+
+            <Button
+                Height="34"
+                Padding="0"
+                Background="Transparent"
+                BorderThickness="0"
+                HorizontalAlignment="Stretch"
+                HorizontalContentAlignment="Stretch"
+                Command="{Binding OpenPickerCommand}">
+
+                <Grid Height="34">
+
+                    <ProgressBar
+                        Classes="metricProgress"
+                        Minimum="0"
+                        Maximum="{Binding Maximum}"
+                        Value="{Binding Value}"
+                        Foreground="{Binding FillBrush}"
+                        Background="{Binding BackgroundBrush}"
+                        BorderBrush="{Binding BorderBrush}"
+                        IsHitTestVisible="False"/>
+
+                    <TextBlock
+                        Text="{Binding VisibleDisplayText}"
+                        Classes="shadowText"
+                        Foreground="White"
+                        FontWeight="SemiBold"
+                        FontSize="20"
+                        TextTrimming="CharacterEllipsis"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        TextAlignment="Center"
+                        Margin="0,1,0,0"
+                        IsHitTestVisible="False"/>
+
+                </Grid>
+
+            </Button>
+
+        </DataTemplate>
+
+    </Window.DataTemplates>
+
+    <Grid
+        Background="{StaticResource WindowBackgroundBrush}">
+
+        <ScrollViewer
+            HorizontalScrollBarVisibility="Disabled"
+            VerticalScrollBarVisibility="Auto">
+
+            <StackPanel
+                Margin="13"
+                Spacing="8">
+
+                <!-- Header -->
+                <Grid
+                    ColumnDefinitions="*,Auto,Auto"
+                    ColumnSpacing="6"
+                    Margin="0">
+
+                    <TextBlock
+                        Text="VRPC Beta v0.25.1"
+                        FontSize="20"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"/>
+
+                    <!-- Performance Mode label -->
+                    <Border
+                        Grid.Column="1"
+                        MinWidth="130"
+                        Height="30"
+                        CornerRadius="5"
+                        Padding="0"
+                        Background="{Binding PerformanceModeBrush}"
+                        BorderBrush="{Binding PerformanceModeBorderBrush}"
+                        BorderThickness="1"
+                        BoxShadow="inset 0 1 4 0 #50000000"
+                        ClipToBounds="True">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch">
+
+                            <!-- Animated gray pulse while waiting for SteamVR -->
+                            <Border
+                                Grid.ColumnSpan="2"
+                                Classes="steamVrWaitingPulse"
+                                IsVisible="{Binding IsWaitingForSteamVr}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"/>
+
+                            <!-- Glossy two-tone Mode shading -->
+                            <Border
+                                Grid.ColumnSpan="2"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                IsHitTestVisible="False">
+
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="50%,0%"
+                                        EndPoint="50%,100%">
+
+                                        <!-- Bright upper reflection -->
+                                        <GradientStop
+                                            Color="#28FFFFFF"
+                                            Offset="0"/>
+
+                                        <GradientStop
+                                            Color="#12FFFFFF"
+                                            Offset="0.15"/>
+
+                                        <!-- Upper half stays saturated -->
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="0.47"/>
+
+                                        <!-- Noticeable midline transition -->
+                                        <GradientStop
+                                            Color="#18000000"
+                                            Offset="0.52"/>
+
+                                        <!-- Darker lower half -->
+                                        <GradientStop
+                                            Color="#30000000"
+                                            Offset="1"/>
+
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Mode name -->
+                            <TextBlock
+                                Grid.Column="0"
+                                Text="{Binding PerformanceModeText}"
+                                TextTrimming="CharacterEllipsis"
+                                FontSize="14"
+                                FontWeight="SemiBold"
+                                Foreground="#FF111820"
+                                Margin="8,0,3,1"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                TextAlignment="Center"/>
+
+                            <!-- Help button -->
+                            <ToggleButton
+                                Grid.Column="1"
+                                Classes="modeHelpButton"
+                                Width="24"
+                                Height="24"
+                                Margin="0,0,2,0"
+                                VerticalAlignment="Center"
+                                IsChecked="{Binding IsModeHelpOpen}">
+
+                                <TextBlock
+                                    Text="?"
+                                    FontSize="14"
+                                    FontWeight="Bold"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    TextAlignment="Center"/>
+
+                            </ToggleButton>
+
+                        </Grid>
+                    </Border>
+
+                    <Button
+                        Grid.Column="2"
+                        Classes="glassButton"
+                        Width="42"
+                        Height="42"
+                        Padding="0,0,0,2"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding OpenSettingsCommand}">
+
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="⚙"
+                            FontSize="22"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextAlignment="Center"
+                            LineHeight="24"/>
+                    </Button>
+                </Grid>
+
+                <!-- Current performance mode explanation -->
+                <Border
+                    Classes="glass"
+                    Padding="10,8"
+                    IsVisible="{Binding IsModeHelpOpen}">
+
+                    <StackPanel Spacing="4">
+
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="{Binding PerformanceModeText}"
+                            FontSize="13"/>
+
+                        <TextBlock
+                            Text="{Binding PerformanceModeReasonText}"
+                            FontSize="12"
+                            Foreground="#FFE2E6ED"
+                            TextWrapping="Wrap"/>
+
+                    </StackPanel>
+                </Border>
+
+                <Border
+                    Height="1"
+                    Margin="0,1,0,1"
+                    Background="#405A606C"/>
+
+                <!-- ====================================================== -->
+                <!-- Customizable metric rows -->
+                <!-- ====================================================== -->
+
+                <ItemsControl
+                    ItemsSource="{Binding MetricRows}">
+
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <StackPanel Spacing="8"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+
+                        <DataTemplate x:DataType="models:MetricRowItem">
+
+                            <StackPanel Spacing="5">
+
+                                <!-- ====================================== -->
+                                <!-- Metric bars -->
+                                <!-- ====================================== -->
+
+                                <Grid
+                                    ColumnDefinitions="*,*"
+                                    ColumnSpacing="8">
+
+                                    <!-- Left bar -->
+                                    <ContentControl
+                                        Grid.Column="0"
+                                        Grid.ColumnSpan="{Binding PrimaryColumnSpan}"
+                                        Content="{Binding PrimaryBar}"
+                                        HorizontalAlignment="Stretch"/>
+
+                                    <!-- Right bar -->
+                                    <ContentControl
+                                        Grid.Column="1"
+                                        Content="{Binding SecondaryBar}"
+                                        IsVisible="{Binding HasSecondaryBar}"
+                                        HorizontalAlignment="Stretch"/>
+
+                                </Grid>
+
+                                <!-- ====================================== -->
+                                <!-- Unified glass metric options bar -->
+                                <!-- ====================================== -->
+
+                                <Border
+                                    IsVisible="{Binding IsMenuOpen}"
+                                    Background="{StaticResource GlassButtonBrush}"
+                                    BorderBrush="#A08D96A8"
+                                    BorderThickness="1"
+                                    CornerRadius="6"
+                                    Height="30"
+                                    Padding="0"
+                                    ClipToBounds="True"
+                                    BoxShadow="0 2 6 0 #80000000,
+                                            inset 0 1 0 0 #65FFFFFF,
+                                            inset 0 -2 3 0 #80000000">
+
+                                    <Grid
+                                        ColumnDefinitions="*,1,*,1,*"
+                                        ColumnSpacing="0">
+
+                                        <!-- ====================================== -->
+                                        <!-- Description -->
+                                        <!-- ====================================== -->
+
+                                        <Button
+                                            Grid.Column="0"
+                                            Classes="metricOption"
+                                            Command="{Binding ShowHelpCommand}">
+
+                                            <TextBlock
+                                                Text="? Description"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                        </Button>
+
+                                        <!-- First separator -->
+                                        <Border
+                                            Grid.Column="1"
+                                            Width="1"
+                                            Margin="0,6"
+                                            Background="#708D96A8"
+                                            IsHitTestVisible="False"/>
+
+                                        <!-- ====================================== -->
+                                        <!-- Replace Bar -->
+                                        <!-- ====================================== -->
+
+                                        <Button
+                                            Grid.Column="2"
+                                            Classes="metricOption"
+                                            Command="{Binding ReplaceBarCommand}">
+
+                                            <TextBlock
+                                                Text="» Replace Bar"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                        </Button>
+
+                                        <!-- Second separator -->
+                                        <Border
+                                            Grid.Column="3"
+                                            Width="1"
+                                            Margin="0,6"
+                                            Background="#708D96A8"
+                                            IsHitTestVisible="False"/>
+
+                                        <!-- ====================================== -->
+                                        <!-- Add A Bar -->
+                                        <!-- ====================================== -->
+
+                                        <Button
+                                            Grid.Column="4"
+                                            Classes="metricOption"
+                                            IsVisible="{Binding !HasSecondaryBar}"
+                                            Command="{Binding AddBarCommand}">
+
+                                            <TextBlock
+                                                Text="+ Add A Bar"
+                                                FontSize="13"
+                                                FontWeight="SemiBold"
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                        </Button>
+
+                                        <!-- ====================================== -->
+                                        <!-- Remove Bar -->
+                                        <!-- ====================================== -->
+
+                                        <Button
+                                            Grid.Column="4"
+                                            Classes="metricOption"
+                                            IsVisible="{Binding HasSecondaryBar}"
+                                            Command="{Binding RemoveBarCommand}">
+
+                                            <TextBlock
+                                                Text="− Remove Bar"
+                                                FontSize="12"
+                                                FontWeight="SemiBold"
+                                                TextAlignment="Center"
+                                                VerticalAlignment="Center"
+                                                TextTrimming="CharacterEllipsis"/>
+
+                                        </Button>
+
+                                    </Grid>
+
+                                </Border>
+
+                                <!-- ====================================== -->
+                                <!-- Inline metric description -->
+                                <!-- ====================================== -->
+
+                                <Border
+                                    IsVisible="{Binding IsDescriptionOpen}"
+                                    Background="#6010151D"
+                                    BorderBrush="#60717B8C"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="10,8">
+
+                                    <TextBlock
+                                        Text="{Binding DescriptionText}"
+                                        FontSize="12"
+                                        Foreground="#FFE2E6ED"
+                                        TextWrapping="Wrap"/>
+
+                                </Border>
+
+                            </StackPanel>
+
+                        </DataTemplate>
+
+                    </ItemsControl.ItemTemplate>
+
+                </ItemsControl>
+
+                <!-- Manual resolution -->
+                <Border
+                    Classes="glass"
+                    Padding="10,9"
+                    Margin="0,2,0,0"
+                    ClipToBounds="False">
+
+                    <StackPanel Spacing="6">
+
+                        <Grid ColumnDefinitions="*,Auto">
+                            <TextBlock
+                                Classes="shadowText"
+                                Text="Manual Resolution"
+                                FontSize="16"/>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Classes="shadowText"
+                                Text="{Binding ManualResolutionValueText}"
+                                FontSize="16"/>
+                        </Grid>
+
+                        <Grid
+                            Height="48"
+                            ClipToBounds="False"
+                            ColumnDefinitions="*,Auto"
+                            ColumnSpacing="10">
+
+                            <Slider
+                                Classes="vrSlider"
+                                VerticalAlignment="Center"
+                                Minimum="{Binding MinimumResolutionHeight}"
+                                Maximum="{Binding MaximumResolutionHeight}"
+                                Value="{Binding ManualResolutionHeight}"
+                                TickFrequency="100"
+                                IsSnapToTickEnabled="True"/>
+
+                            <Button
+                                Grid.Column="1"
+                                Classes="primaryButton"
+                                Classes.waiting="{Binding IsManualApplyWaiting}"
+                                IsEnabled="{Binding IsSteamVrConnected}"
+                                MinWidth="66"
+                                Height="32"
+                                Padding="12,0"
+                                VerticalAlignment="Center"
+                                Command="{Binding ApplyManualResolutionCommand}">
+
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="{Binding ManualApplyText}"
+                                    FontSize="14"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Performance summary -->
+                <Border
+                    Classes="glass"
+                    Margin="0,0,0,0">
+
+                    <StackPanel Spacing="8">
+
+                        <Grid
+                            ColumnDefinitions="*,Auto,Auto"
+                            ColumnSpacing="14">
+
+                            <TextBlock
+                                Classes="shadowText"
+                                Text="PERFORMANCE"
+                                FontSize="14"
+                                LetterSpacing="0.8"
+                                VerticalAlignment="Center"/>
+
+                            <TextBlock
+                                Grid.Column="1"
+                                Classes="shadowText"
+                                Text="{Binding EstimatedFpsText}"
+                                Foreground="#72E78B"
+                                FontSize="14"
+                                VerticalAlignment="Center"/>
+
+                            <TextBlock
+                                Grid.Column="2"
+                                Classes="shadowText"
+                                Text="{Binding TargetBudgetText}"
+                                Foreground="#E45A96"
+                                FontSize="14"
+                                VerticalAlignment="Center"/>
+                        </Grid>
+
+                        <controls:PerformanceGraph
+                            Height="90"
+                            Samples="{Binding PerformanceHistory}"
+                            MaximumFps="{Binding GraphMaximumFps}"
+                            GraphBackground="#DC0C0F14"
+                            GridBrush="#386E7784"
+                            LineBrush="#57E177"
+                            FillBrush="#2057E177"
+                            TargetBrush="#D8DA4A85"
+                            BorderBrush="#73697180"/>
+                    </StackPanel>
+                </Border>
+
+                <!-- Keep diagnostics available while porting -->
+                <Grid
+                    ColumnDefinitions="Auto,*"
+                    ColumnSpacing="10">
+
+                    <Expander
+                        Grid.Column="0"
+                        Classes="glassExpander"
+                        Header="Extra Details"
+                        MinHeight="32"
+                        VerticalAlignment="Top"
+                        IsExpanded="False">
+
+                        <StackPanel
+                            Spacing="6"
+                            Margin="8">
+
+                            <!-- Unsafe resolution boundary diagnostics -->
+                            <Border
+                                Height="1"
+                                Margin="0,6,0,3"
+                                Background="#405A606C"/>
+
+                            <TextBlock
+                                Classes="sectionLabel"
+                                Text="UNSAFE RESOLUTION BOUNDARY"/>
+
+                            <TextBlock
+                                Text="{Binding UnsafeBoundaryStatusText}"
+                                Foreground="{Binding UnsafeBoundaryStatusBrush}"
+                                FontWeight="SemiBold"
+                                FontSize="13"/>
+
+                            <TextBlock
+                                Text="{Binding UnsafeBoundaryResolutionText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding UnsafeBoundaryScaleText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding UnsafeBoundaryExpirationText}"
+                                FontSize="12"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding UnsafeBoundaryCountText}"
+                                FontSize="12"/>
+                            
+                            <!-- GPU VRAM diagnostics -->
+                            <Border
+                                Height="1"
+                                Margin="0,6,0,3"
+                                Background="#405A606C"/>
+
+                            <TextBlock
+                                Classes="sectionLabel"
+                                Text="GPU MEMORY"/>
+
+                            <TextBlock
+                                Text="{Binding GpuMemoryStatusText}"
+                                FontSize="12"
+                                FontWeight="SemiBold"/>
+
+                            <TextBlock
+                                Text="{Binding GpuMemoryUsageText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding GpuMemoryTotalText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding GpuMemoryPercentText}"
+                                FontSize="12"/>
+
+                            <!-- ====================================================== -->
+                            <!-- Resolution-aware VRAM diagnostics -->
+                            <!-- ====================================================== -->
+
+                            <Border
+                                Height="1"
+                                Margin="0,6,0,3"
+                                Background="#405A606C"/>
+
+                            <TextBlock
+                                Classes="sectionLabel"
+                                Text="VRAM RESOLUTION LIMIT"/>
+
+                            <TextBlock
+                                Text="{Binding VramMaximumResolutionText}"
+                                FontSize="12"
+                                FontWeight="SemiBold"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding VramMaximumPixelsText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding VramBaselineText}"
+                                FontSize="12"/>
+
+                            <TextBlock
+                                Text="{Binding VramSafetyReserveText}"
+                                FontSize="12"
+                                TextWrapping="Wrap"/>
+
+                            <Border
+                                Height="1"
+                                Margin="0,6,0,3"
+                                Background="#405A606C"/>
+
+                            <TextBlock
+                                Classes="shadowText"
+                                Text="{Binding AutomaticActionText}"
+                                FontSize="14"/>
+
+                            <TextBlock
+                                Text="{Binding AutomaticReasonText}"
+                                FontSize="11"
+                                Foreground="{StaticResource MutedTextBrush}"
+                                TextWrapping="Wrap"/>
+
+                            <Border
+                                Height="1"
+                                Margin="0,3"
+                                Background="#405A606C"/>
+
+                            <TextBlock
+                                Text="{Binding PlatformText}"/>
+
+                            <TextBlock
+                                Text="{Binding OpenVrText}"/>
+
+                            <TextBlock
+                                Text="{Binding VrApplicationText}"/>
+
+                            <TextBlock
+                                Text="{Binding CurrentScaleText}"/>
+
+                            <TextBlock
+                                Text="{Binding CurrentResolutionText}"/>
+
+                            <TextBlock
+                                Text="{Binding RefreshRateText}"/>
+
+                            <TextBlock
+                                Text="{Binding ApplicationFpsText}"/>
+
+                            <TextBlock
+                                Text="{Binding GpuFrameTimeText}"/>
+
+                            <TextBlock
+                                Text="{Binding SceneGpuFrameTimeText}"/>
+
+                            <TextBlock
+                                Text="{Binding EffectiveGpuFrameTimeText}"
+                                FontWeight="SemiBold"/>
+
+                            <TextBlock
+                                Text="{Binding GpuTimingSourceText}"/>
+
+                            <TextBlock
+                                Text="{Binding CpuFrameTimeText}"/>
+
+                            <TextBlock
+                                Text="{Binding AutomaticPhaseText}"/>
+
+                            <TextBlock
+                                Text="{Binding BottleneckText}"/>
+
+                            <TextBlock
+                                Text="{Binding ProposedScaleText}"/>
+
+                            <TextBlock
+                                Text="{Binding ProposedResolutionText}"/>
+
+                            <TextBlock
+                                Text="{Binding FrameStatisticsText}"/>
+
+                            <TextBlock
+                                Text="{Binding Message}"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding LastUpdatedText}"
+                                FontSize="10"
+                                Opacity="0.65"/>
+
+                            <TextBlock
+                                Text="{Binding PresetStatusText}"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding ExternalScaleStatusText}"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding AutomaticWriteStatusText}"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding PerformanceModeText}"
+                                FontWeight="SemiBold"/>
+
+                            <TextBlock
+                                Text="{Binding PerformanceModeReasonText}"
+                                TextWrapping="Wrap"/>
+
+                            <TextBlock
+                                Text="{Binding PerformanceModeFlagsText}"
+                                TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Expander>
+
+                    <!-- Pause / Resume Automatic Changes -->
+                    <Border
+                        Grid.Column="1"
+                        Height="32"
+                        Margin="0"
+                        MaxWidth="270"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        CornerRadius="5"
+                        BorderBrush="{Binding ControllerButtonBorderBrush}"
+                        BorderThickness="1"
+                        Background="{Binding ControllerButtonBrush}"
+                        BoxShadow="inset 0 1 4 0 #A0000000"
+                        ClipToBounds="True">
+
+                        <Grid>
+
+                            <!-- Visible only while paused -->
+                            <Border
+                                Classes="pausedPulse"
+                                IsVisible="{Binding IsControllerPaused}"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"/>
+
+                            <!-- Static glass reflection -->
+                            <Border
+                                Height="13"
+                                VerticalAlignment="Top"
+                                IsHitTestVisible="False">
+
+                                <Border.Background>
+                                    <LinearGradientBrush
+                                        StartPoint="50%,0%"
+                                        EndPoint="50%,100%">
+
+                                        <GradientStop
+                                            Color="#50FFFFFF"
+                                            Offset="0"/>
+
+                                        <GradientStop
+                                            Color="#16FFFFFF"
+                                            Offset="0.6"/>
+
+                                        <GradientStop
+                                            Color="#00FFFFFF"
+                                            Offset="1"/>
+
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+
+                            <!-- Actual clickable button -->
+                            <Button
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Stretch"
+                                HorizontalContentAlignment="Center"
+                                VerticalContentAlignment="Center"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                CornerRadius="3"
+                                Padding="10,0"
+                                IsEnabled="{Binding IsSteamVrConnected}"
+                                Command="{Binding ToggleAutomaticControlCommand}">
+
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="{Binding ControllerButtonText}"
+                                    FontSize="13"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    TextAlignment="Center"/>
+
+                            </Button>
+
+                        </Grid>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Dim the dashboard while settings are open. -->
+        <Border
+            IsVisible="{Binding IsSettingsOpen}"
+            Background="#66000000"/>
+
+        <!-- Settings sidebar -->
+        <Border
+            IsVisible="{Binding IsSettingsOpen}"
+            Width="300"
+            HorizontalAlignment="Right"
+            VerticalAlignment="Stretch"
+            Background="{StaticResource SettingsSidebarBrush}"
+            BorderBrush="#A07E8798"
+            BorderThickness="1,0,0,0"
+            BoxShadow="-4 0 14 0 #90000000,
+                       inset 1 0 0 0 #40FFFFFF">
+
+            <Grid
+                Margin="14,14,17,14"
+                RowDefinitions="Auto,*">
+
+                <!-- Sidebar header -->
+                <Grid
+                    ColumnDefinitions="*,Auto"
+                    Margin="0,0,0,14">
+
+                    <TextBlock
+                        Classes="shadowText"
+                        Text="Settings"
+                        FontSize="21"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"/>
+
+                    <Button
+                        Grid.Column="1"
+                        Classes="glassButton"
+                        Width="38"
+                        Height="38"
+                        Padding="0"
+                        HorizontalContentAlignment="Center"
+                        VerticalContentAlignment="Center"
+                        Command="{Binding CloseSettingsCommand}">
+
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="×"
+                            FontSize="28"
+                            FontWeight="SemiBold"
+                            Foreground="White"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            TextAlignment="Center"
+                            Margin="0,-3,0,0"/>
+                    </Button>
+                </Grid>
+
+                <ScrollViewer
+                    Grid.Row="1"
+                    HorizontalScrollBarVisibility="Disabled"
+                    VerticalScrollBarVisibility="Auto">
+
+                    <StackPanel Spacing="16">
+
+                        <!-- Performance preset -->
+                        <Border Classes="settingCard">
+                            <StackPanel Spacing="10">
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="Performance Preset"
+                                        VerticalAlignment="Center"
+                                        FontSize="18"
+                                        FontWeight="SemiBold"/>
+
+                                    <ToggleButton
+                                        Grid.Column="1"
+                                        Classes="modeHelpButton"
+                                        Width="28"
+                                        Height="28"
+                                        CornerRadius="14"
+                                        Padding="0"
+                                        IsChecked="{Binding IsPresetHelpOpen, Mode=TwoWay}"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="?"
+                                            Margin="1,0,0,0"
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Foreground="White"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+
+                                    </ToggleButton>
+                                </Grid>
+                                
+                                <!-- Performance Preset help explanation -->
+                                <Border
+                                    Background="#6010151D"
+                                    BorderBrush="#60717B8C"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="10,8"
+                                    Margin="0,2,0,2"
+                                    IsVisible="{Binding IsPresetHelpOpen}">
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock
+                                            Text="Performance Presets change the FPS Target and usable resolution range; Low's FPS target is your refresh rate."
+                                            FontSize="12"
+                                            Foreground="#FFE2E6ED"
+                                            TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Inline preset selector -->
+                                <Expander
+                                    Classes="glassExpander"
+                                    IsExpanded="{Binding IsPresetExpanderOpen, Mode=TwoWay}"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Top"
+                                    MinHeight="32"
+                                    Padding="0">
+
+                                    <Expander.Header>
+                                        <TextBlock
+                                            Text="{Binding SettingsPresetHeaderText}"
+                                            FontSize="13"
+                                            FontWeight="SemiBold"
+                                            VerticalAlignment="Center"
+                                            TextTrimming="CharacterEllipsis"/>
+                                    </Expander.Header>
+
+                                    <ListBox
+                                        Classes="presetList"
+                                        ItemsSource="{Binding PresetDisplayOptions}"
+                                        SelectedIndex="{Binding SettingsPresetIndex}"
+                                        SelectionMode="Single"
+                                        HorizontalAlignment="Stretch"
+                                        MaxHeight="220"
+                                        FontSize="13"/>
+
+                                </Expander>
+
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="{Binding SettingsCurrentPresetText}"
+                                        FontSize="14"
+                                        FontWeight="SemiBold"
+                                        VerticalAlignment="Center"/>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="primaryButton"
+                                        Classes.waiting="{Binding IsPresetApplyWaiting}"
+                                        IsEnabled="{Binding !IsPresetApplyWaiting}"
+                                        Height="32"
+                                        MinWidth="64"
+                                        Padding="12,0"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding ApplySettingsPresetCommand}">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="{Binding PresetApplyText}"
+                                            FontSize="14"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                                    </Button>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ====================================================== -->
+                        <!-- Custom Preset -->
+                        <!-- ====================================================== -->
+
+                        <Border
+                            Classes="settingCard"
+                            Padding="12"
+                            IsVisible="{Binding IsCustomPresetSelected}">
+
+                            <StackPanel Spacing="8">
+
+                                <!-- Heading and Apply -->
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Classes="shadowText"
+                                        Text="Custom Preset"
+                                        FontSize="20"
+                                        FontWeight="SemiBold"
+                                        VerticalAlignment="Center"/>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="primaryButton"
+                                        Classes.waiting="{Binding IsCustomPresetApplyWaiting}"
+                                        IsEnabled="{Binding !IsCustomPresetApplyWaiting}"
+                                        Height="32"
+                                        MinWidth="64"
+                                        Padding="12,0"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding ApplyCustomPresetCommand}">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="{Binding CustomPresetApplyText}"
+                                            FontSize="14"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+
+                                    </Button>
+
+                                </Grid>
+
+                                <Border
+                                    Height="1"
+                                    Background="#5672786c"/>
+
+                                <!-- FPS Target -->
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Classes="shadowText"
+                                        Text="FPS Target"
+                                        FontSize="16"
+                                        VerticalAlignment="Center"/>
+
+                                    <NumericUpDown
+                                        Grid.Column="1"
+                                        Classes="compactNumber"
+                                        Width="95"
+                                        Minimum="10"
+                                        Maximum="240"
+                                        Increment="5"
+                                        FormatString="0"
+                                        Value="{Binding CustomTargetFps, Mode=TwoWay}"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                                <Border
+                                    Height="1"
+                                    Background="#5672786c"/>
+
+                                <!-- Resolution Range -->
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="Resolution Range"
+                                    FontSize="16"
+                                    FontWeight="SemiBold"/>
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto,*"
+                                    ColumnSpacing="6">
+
+                                    <!-- Minimum Resolution -->
+                                    <NumericUpDown
+                                        Grid.Column="0"
+                                        Classes="compactNumber"
+                                        Minimum="512"
+                                        Maximum="8192"
+                                        Increment="100"
+                                        FormatString="0"
+                                        Value="{Binding CustomMinimumResolution, Mode=TwoWay}"
+                                        HorizontalAlignment="Stretch"/>
+
+                                    <TextBlock
+                                        Grid.Column="1"
+                                        Text="to"
+                                        FontSize="13"
+                                        VerticalAlignment="Center"
+                                        HorizontalAlignment="Center"/>
+
+                                    <!-- Maximum Resolution -->
+                                    <NumericUpDown
+                                        Grid.Column="2"
+                                        Classes="compactNumber"
+                                        Minimum="512"
+                                        Maximum="8192"
+                                        Increment="100"
+                                        FormatString="0"
+                                        Value="{Binding CustomMaximumResolution, Mode=TwoWay}"
+                                        HorizontalAlignment="Stretch"/>
+
+                                </Grid>
+
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Target resolution -->
+                        <Border
+                            Classes="settingCard"
+                            Padding="12"
+                            ClipToBounds="False">
+
+                            <StackPanel Spacing="4">
+
+                                <!-- Heading -->
+                                <Grid ColumnDefinitions="*,Auto">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="Target Resolution"
+                                        FontSize="18"
+                                        VerticalAlignment="Center"/>
+
+                                    <ToggleButton
+                                        Grid.Column="1"
+                                        Classes="modeHelpButton"
+                                        Width="28"
+                                        Height="28"
+                                        CornerRadius="14"
+                                        Padding="0"
+                                        IsChecked="{Binding IsTargetResolutionHelpOpen, Mode=TwoWay}"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="?"
+                                            Margin="1,0,0,0"
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Foreground="White"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+
+                                    </ToggleButton>
+                                </Grid>
+
+                                <!-- Target Resolution help explanation -->
+                                <Border
+                                    Background="#6010151D"
+                                    BorderBrush="#60717B8C"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="10,8"
+                                    Margin="0,2,0,2"
+                                    IsVisible="{Binding IsTargetResolutionHelpOpen}">
+
+                                    <StackPanel Spacing="5">
+                                        <TextBlock
+                                            Text="This is your perferred resolution; VRPC will try to keep the quality at least this high unless performance gets really bad with it."
+                                            FontSize="12"
+                                            Foreground="#FFE2E6ED"
+                                            TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Slider -->
+                                <Slider
+                                    Classes="vrSlider"
+                                    Height="44"
+                                    VerticalAlignment="Center"
+                                    ClipToBounds="False"
+                                    Minimum="{Binding MinimumResolutionHeight}"
+                                    Maximum="{Binding MaximumResolutionHeight}"
+                                    Value="{Binding SettingsTargetResolutionHeight}"
+                                    TickFrequency="100"
+                                    IsSnapToTickEnabled="True"/>
+
+                                <!-- Value and Apply -->
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="10">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="{Binding SettingsTargetResolutionText}"
+                                        FontSize="18"
+                                        VerticalAlignment="Center"/>
+
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="primaryButton"
+                                        Classes.waiting="{Binding IsTargetApplyWaiting}"
+                                        IsEnabled="{Binding !IsTargetApplyWaiting}"
+                                        Height="32"
+                                        MinWidth="64"
+                                        Padding="12,0"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding ApplyTargetResolutionCommand}">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="{Binding TargetApplyText}"
+                                            FontSize="14"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+                                    </Button>
+                                </Grid>
+
+                            </StackPanel>
+                        </Border>
+
+                        <!-- ====================================================== -->
+                        <!-- VRAM Settings -->
+                        <!-- ====================================================== -->
+
+                        <Border
+                            Classes="settingCard"
+                            Padding="12">
+
+                            <StackPanel Spacing="8">
+
+                                <!-- ================================================== -->
+                                <!-- Heading and Help Button -->
+                                <!-- ================================================== -->
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Classes="shadowText"
+                                        Text="VRAM Settings"
+                                        FontSize="20"
+                                        FontWeight="SemiBold"
+                                        VerticalAlignment="Center"/>
+
+                                    <ToggleButton
+                                        Grid.Column="1"
+                                        Classes="modeHelpButton"
+                                        Width="28"
+                                        Height="28"
+                                        CornerRadius="14"
+                                        Padding="0"
+                                        IsChecked="{Binding IsVramSettingsHelpOpen, Mode=TwoWay}"
+                                        HorizontalContentAlignment="Center"
+                                        VerticalContentAlignment="Center">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="?"
+                                            Margin="1,0,0,0"
+                                            FontSize="15"
+                                            FontWeight="Bold"
+                                            Foreground="White"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+
+                                    </ToggleButton>
+
+                                </Grid>
+
+                                <!-- ================================================== -->
+                                <!-- Help Descriptions -->
+                                <!-- ================================================== -->
+
+                                <Border
+                                    Background="#6010151D"
+                                    BorderBrush="#60717B8C"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="10,8"
+                                    Margin="0,2,0,2"
+                                    IsVisible="{Binding IsVramSettingsHelpOpen}">
+
+                                    <StackPanel Spacing="10">
+
+                                        <TextBlock
+                                            Text="VRAM Headroom % is the % of your VRAM that VRPC won't use. Lower values allow VRPC to use more VRAM, But may increase the risk of stutters during resolution changes."
+                                            FontSize="12"
+                                            Foreground="#FFE2E6ED"
+                                            TextWrapping="Wrap"/>
+
+                                        <Border
+                                            Height="1"
+                                            Background="#60717B8C"/>
+
+                                        <TextBlock
+                                            Text="Min. Temporary Resolution is the lowest resolution VRPC is allowed to go to before transitioning to high resolutions. Higher means transitions are less noticeable, But it adversely adds extra VRAM headroom."
+                                            FontSize="12"
+                                            Foreground="#FFE2E6ED"
+                                            TextWrapping="Wrap"/>
+
+                                    </StackPanel>
+
+                                </Border>
+
+                                <!-- ================================================== -->
+                                <!-- VRAM Headroom -->
+                                <!-- ================================================== -->
+
+                                <Border
+                                    Height="1"
+                                    Background="#5672786c"/>
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="8">
+
+                                    <TextBlock
+                                        Grid.Column="0"
+                                        Classes="shadowText"
+                                        Text="VRAM Headroom (%)"
+                                        FontSize="15"
+                                        VerticalAlignment="Center"/>
+
+                                    <NumericUpDown
+                                        Grid.Column="1"
+                                        Classes="compactNumber"
+                                        Width="80"
+                                        Minimum="0"
+                                        Maximum="50"
+                                        Increment="1"
+                                        FormatString="0.#"
+                                        Value="{Binding VramSafetyReservePercent, Mode=TwoWay}"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"/>
+
+                                </Grid>
+
+                                <!-- ================================================== -->
+                                <!-- Minimum Temporary Resolution -->
+                                <!-- ================================================== -->
+
+                                <Border
+                                    Height="1"
+                                    Background="#5672786c"/>
+
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="Minimum Temporary Resolution"
+                                    FontSize="15"
+                                    FontWeight="SemiBold"
+                                    TextWrapping="Wrap"/>
+
+                                <!-- ================================================== -->
+                                <!-- Minimum Temporary Resolution and Apply -->
+                                <!-- ================================================== -->
+
+                                <Grid
+                                    ColumnDefinitions="*,Auto"
+                                    ColumnSpacing="10"
+                                    Margin="0,2,0,0">
+
+                                    <!-- Minimum Temporary Resolution -->
+                                    <NumericUpDown
+                                        Grid.Column="0"
+                                        Classes="compactNumber"
+                                        Minimum="512"
+                                        Maximum="4000"
+                                        Increment="100"
+                                        FormatString="0"
+                                        Value="{Binding VramTransitionMinimumHeight, Mode=TwoWay}"
+                                        HorizontalAlignment="Left"
+                                        VerticalAlignment="Center"/>
+
+                                    <!-- Apply Button -->
+                                    <Button
+                                        Grid.Column="1"
+                                        Classes="primaryButton"
+                                        Classes.waiting="{Binding IsVramSettingsApplyWaiting}"
+                                        IsEnabled="{Binding !IsVramSettingsApplyWaiting}"
+                                        Height="32"
+                                        MinWidth="64"
+                                        Padding="12,0"
+                                        HorizontalAlignment="Right"
+                                        VerticalAlignment="Center"
+                                        Command="{Binding ApplyVramSettingsCommand}">
+
+                                        <TextBlock
+                                            Classes="shadowText"
+                                            Text="{Binding VramSettingsApplyText}"
+                                            FontSize="14"
+                                            HorizontalAlignment="Center"
+                                            VerticalAlignment="Center"/>
+
+                                    </Button>
+
+                                </Grid>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- Start with SteamVR -->
+                        <Border
+                            Classes="settingCard"
+                            Padding="12,8"
+                            Height="60"
+                            HorizontalAlignment="Stretch">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8"
+                                VerticalAlignment="Stretch">
+
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Classes="shadowText"
+                                    Text="Start with SteamVR"
+                                    FontSize="18"
+                                    VerticalAlignment="Center"
+                                    TextWrapping="NoWrap"/>
+
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    Classes="glassToggle"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,-110,0"
+                                    IsChecked="{Binding StartWithSteamVr}"
+                                    OnContent=""
+                                    OffContent="">
+
+                                </ToggleSwitch>
+                            </Grid>
+                        </Border>
+
+                        <!-- ====================================================== -->
+                        <!-- Motion Smoothing Toggle -->
+                        <!-- ====================================================== -->
+
+                        <Border
+                            Classes="settingCard"
+                            Padding="12,8"
+                            Height="60"
+                            HorizontalAlignment="Stretch">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8"
+                                VerticalAlignment="Center">
+
+                                <!-- Label -->
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Classes="shadowText"
+                                    Text="Motion Smoothing"
+                                    FontSize="17"
+                                    VerticalAlignment="Center"
+                                    TextWrapping="NoWrap"/>
+
+                                <!-- Toggle -->
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    Classes="glassToggle"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,-110,0"
+                                    IsChecked="{Binding IsMotionSmoothingEnabled, Mode=TwoWay}"
+                                    IsEnabled="{Binding IsSteamVrConnected}"
+                                    OnContent=""
+                                    OffContent=""/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- ====================================================== -->
+                        <!-- Aggressive Mode Toggle -->
+                        <!-- ====================================================== -->
+
+                        <Border
+                            Classes="settingCard"
+                            Padding="12,8"
+                            Height="60"
+                            HorizontalAlignment="Stretch">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8"
+                                VerticalAlignment="Center">
+
+                                <!-- Label -->
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Classes="shadowText"
+                                    Text="Aggressive Mode"
+                                    FontSize="18"
+                                    VerticalAlignment="Center"
+                                    TextWrapping="NoWrap"/>
+
+                                <!-- Glass toggle -->
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    Classes="glassToggle"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,-110,0"
+                                    IsChecked="{Binding AggressiveModeEnabled, Mode=TwoWay}"
+                                    OnContent=""
+                                    OffContent=""/>
+
+                            </Grid>
+
+                        </Border>
+
+                        <!-- ====================================================== -->
+                        <!-- Resolution Boundary Toggle -->
+                        <!-- ====================================================== -->
+
+                        <Border
+                            Classes="settingCard"
+                            Padding="12,8"
+                            Height="60"
+                            HorizontalAlignment="Stretch">
+
+                            <Grid
+                                ColumnDefinitions="*,Auto"
+                                ColumnSpacing="8"
+                                VerticalAlignment="Center">
+
+                                <!-- Label -->
+                                <TextBlock
+                                    Grid.Column="0"
+                                    Classes="shadowText"
+                                    Text="Resolution Boundary"
+                                    FontSize="17"
+                                    VerticalAlignment="Center"
+                                    TextWrapping="NoWrap"/>
+
+                                <!-- Glass toggle -->
+                                <ToggleSwitch
+                                    Grid.Column="1"
+                                    Classes="glassToggle"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    Margin="0,0,-110,0"
+                                    IsChecked="{Binding ResolutionBoundaryEnabled, Mode=TwoWay}"
+                                    OnContent=""
+                                    OffContent=""/>
+
+                            </Grid>
+
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Border>
+
+        <!-- ====================================================== -->
+        <!-- Metric replacement overlay -->
+        <!-- ====================================================== -->
+
+        <Border
+            IsVisible="{Binding IsMetricPickerOpen}"
+            Background="#88000000">
+
+            <Button
+                Background="Transparent"
+                BorderThickness="0"
+                Command="{Binding CloseMetricPickerCommand}"/>
+
+        </Border>
+
+        <!-- Sliding metric picker -->
+        <Border
+            Height="235"
+            VerticalAlignment="Bottom"
+            HorizontalAlignment="Stretch"
+            Margin="{Binding MetricPickerMargin}"
+            IsHitTestVisible="{Binding MetricPickerHitTestEnabled}"
+            Background="{StaticResource SettingsSidebarBrush}"
+            BorderBrush="#A08D96A8"
+            BorderThickness="1"
+            CornerRadius="0"
+            Padding="14"
+            BoxShadow="0 -4 16 0 #90000000">
+
+            <Border.Transitions>
+                <Transitions>
+                    <ThicknessTransition
+                        Property="Margin"
+                        Duration="0:0:0.25"
+                        Easing="SineEaseInOut"/>
+                </Transitions>
+            </Border.Transitions>
+
+            <StackPanel Spacing="8">
+
+                <!-- Header -->
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <TextBlock
+                        Classes="shadowText"
+                        Text="{Binding MetricPickerTitle}"
+                        FontSize="17"
+                        FontWeight="SemiBold"
+                        VerticalAlignment="Center"
+                        TextWrapping="Wrap"/>
+
+                    <Button
+                        Grid.Column="1"
+                        Classes="glassButton"
+                        Width="30"
+                        Height="30"
+                        Padding="0"
+                        Command="{Binding CloseMetricPickerCommand}">
+
+                        <TextBlock
+                            Text="×"
+                            FontSize="22"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"/>
+
+                    </Button>
+
+                </Grid>
+
+                <Border
+                    Height="1"
+                    Background="#60717B8C"/>
+
+                <!-- Two-column metric selection -->
+                <Grid
+                    ColumnDefinitions="*,*"
+                    RowDefinitions="Auto,Auto,Auto"
+                    ColumnSpacing="10"
+                    RowSpacing="10">
+
+                    <!-- Row 1 -->
+
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="0"
+                        Classes="metricPickerButton fps"
+                        Content="Estimated Framerate"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="EstimatedFramerate"/>
+
+                    <Button
+                        Grid.Row="0"
+                        Grid.Column="1"
+                        Classes="metricPickerButton gpu"
+                        Content="GPU Budget Used"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="GpuBudget"/>
+
+                    <!-- Row 2 -->
+
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="0"
+                        Classes="metricPickerButton resolution"
+                        Content="Resolution"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="Resolution"/>
+
+                    <Button
+                        Grid.Row="1"
+                        Grid.Column="1"
+                        Classes="metricPickerButton vram"
+                        Content="VRAM Usage"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="VramUsage"/>
+
+                    <!-- Row 3 -->
+
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="0"
+                        Classes="metricPickerButton scale"
+                        Content="Resolution Scale"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="ResolutionScale"/>
+
+                    <Button
+                        Grid.Row="2"
+                        Grid.Column="1"
+                        Classes="metricPickerButton vramLimit"
+                        Content="Estimated VRAM Limit"
+                        Command="{Binding ReplaceMetricCommand}"
+                        CommandParameter="EstimatedVramLimit"/>
+
+                </Grid>
+
+            </StackPanel>
+        </Border>
+
+        <!-- ====================================================== -->
+        <!-- First-launch setup overlay -->
+        <!-- ====================================================== -->
+
+        <Border
+            IsVisible="{Binding IsSetupOpen}"
+            Background="{StaticResource SetupBackgroundBrush}"
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Padding="16">
+
+            <Grid
+                RowDefinitions="Auto,*,Auto"
+                RowSpacing="14">
+
+                <!-- Setup header -->
+                <StackPanel
+                    Grid.Row="0"
+                    Spacing="12">
+
+                    <TextBlock
+                        Classes="shadowText"
+                        Text="Setup"
+                        FontSize="26"
+                        FontWeight="SemiBold"/>
+
+                    <Border
+                        Height="1"
+                        Background="#60717B8C"/>
+
+                </StackPanel>
+
+                <!-- Setup content -->
+                <ScrollViewer
+                    Grid.Row="1"
+                    IsVisible="{Binding IsSetupPresetPageVisible}"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel
+                        Spacing="8"
+                        Margin="0,0,0,8">
+
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="Choose a Performance Preset!"
+                            FontSize="20"
+                            FontWeight="SemiBold"
+                            TextWrapping="Wrap"/>
+
+                        <!-- Preset choices -->
+                        <ListBox
+                            Classes="setupPresetList"
+                            SelectedIndex="{Binding SetupPresetIndex, Mode=TwoWay}"
+                            SelectionMode="Single"
+                            ScrollViewer.VerticalScrollBarVisibility="Disabled"
+                            ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                            HorizontalAlignment="Stretch">
+
+                            <!-- Low -->
+                            <ListBoxItem>
+
+                                <StackPanel Spacing="5">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="Low"
+                                        FontSize="17"
+                                        FontWeight="SemiBold"/>
+
+                                    <TextBlock
+                                        Text="{Binding SetupLowPresetDescription}"
+                                        FontSize="12"
+                                        Foreground="#FFE2E6ED"
+                                        TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </ListBoxItem>
+
+                            <!-- Medium -->
+                            <ListBoxItem>
+
+                                <StackPanel Spacing="5">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="Medium"
+                                        FontSize="17"
+                                        FontWeight="SemiBold"/>
+
+                                    <TextBlock
+                                        Text="60 FPS Target - Medium Quality"
+                                        FontSize="12"
+                                        Foreground="#FFE2E6ED"
+                                        TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </ListBoxItem>
+
+                            <!-- High -->
+                            <ListBoxItem>
+
+                                <StackPanel Spacing="5">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="High"
+                                        FontSize="17"
+                                        FontWeight="SemiBold"/>
+
+                                    <TextBlock
+                                        Text="45 FPS Target - High Quality"
+                                        FontSize="12"
+                                        Foreground="#FFE2E6ED"
+                                        TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </ListBoxItem>
+
+                            <!-- Ultra -->
+                            <ListBoxItem>
+
+                                <StackPanel Spacing="5">
+
+                                    <TextBlock
+                                        Classes="shadowText"
+                                        Text="Ultra"
+                                        FontSize="17"
+                                        FontWeight="SemiBold"/>
+
+                                    <TextBlock
+                                        Text="30 FPS Target - Very High Quality"
+                                        FontSize="12"
+                                        Foreground="#FFE2E6ED"
+                                        TextWrapping="Wrap"/>
+
+                                </StackPanel>
+
+                            </ListBoxItem>
+
+                        </ListBox>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+                <!-- ====================================================== -->
+                <!-- Motion Smoothing setup page -->
+                <!-- ====================================================== -->
+
+                <ScrollViewer
+                    Grid.Row="1"
+                    IsVisible="{Binding IsSetupMotionSmoothingPageVisible}"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel
+                        Spacing="14"
+                        Margin="0,0,0,8">
+
+                        <!-- Heading -->
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="Motion Smoothing Detected"
+                            FontSize="21"
+                            FontWeight="SemiBold"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="SteamVR's Motion Smoothing is essentially Frame Generation for VR. When SteamVR thinks you can't hold your Refresh Rate's FPS, Motion Smoothing will cap your FPS to 1/2 your refresh rate and try to interpolate additional frames in between the actual rendered ones to make it look like you're still hitting your full framerate. Sounds good, Right?"
+                            FontSize="13"
+                            Foreground="#FFE2E6ED"
+                            TextWrapping="Wrap"/>
+
+                        <TextBlock
+                            Text="Unfortunately, It's not magic, And usually all it does is cap your FPS way below what your hardware can achieve without giving you any generated frames (Probably why it normally says Not Supported in SteamVR's settings). As a bonus, It also can make VRPC mulfunction by making it incorrectly think there's a CPU bottleneck when there is none."
+                            FontSize="13"
+                            Foreground="#FFE2E6ED"
+                            TextWrapping="Wrap"/>
+
+                        <!-- Recommendation -->
+                        <Border
+                            Background="#504A3617"
+                            BorderBrush="#FFFFB35B"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12">
+
+                            <TextBlock
+                                Text="It's Recommended to Disable Motion Smoothing"
+                                FontSize="13"
+                                FontWeight="SemiBold"
+                                Foreground="#FFFFD184"
+                                TextWrapping="Wrap"/>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+                <!-- ====================================================== -->
+                <!-- Low VRAM Warning Setup Page -->
+                <!-- ====================================================== -->
+
+                <ScrollViewer
+                    Grid.Row="1"
+                    IsVisible="{Binding IsSetupLowVramPageVisible}"
+                    VerticalScrollBarVisibility="Auto"
+                    HorizontalScrollBarVisibility="Disabled">
+
+                    <StackPanel
+                        Spacing="14"
+                        Margin="0,0,0,8">
+
+                        <!-- Heading -->
+                        <TextBlock
+                            Classes="shadowText"
+                            Text="! Low VRAM Warning"
+                            FontSize="21"
+                            FontWeight="SemiBold"
+                            TextWrapping="Wrap"/>
+
+                        <!-- Detected VRAM -->
+                        <Border
+                            Background="#504A3617"
+                            BorderBrush="#FFFFB35B"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12">
+
+                            <StackPanel Spacing="6">
+
+                                <TextBlock
+                                    Text="{Binding SetupDetectedVramText}"
+                                    FontSize="15"
+                                    FontWeight="SemiBold"
+                                    Foreground="#FFFFD184"
+                                    TextWrapping="Wrap"/>
+
+                                <TextBlock
+                                    Text="...That's not a whole lot when it comes to playing VR games."
+                                    FontSize="12"
+                                    Foreground="#FFE2E6ED"
+                                    TextWrapping="Wrap"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                        <!-- Explanation -->
+                        <TextBlock
+                            Text="Luckily, VRPC has quite a few safeguards in place for use with lower amounts of VRAM, But you still might experience more stuttering than the average user :p"
+                            FontSize="13"
+                            Foreground="#FFE2E6ED"
+                            TextWrapping="Wrap"/>
+
+                        <!-- Recommendation -->
+                        <Border
+                            Background="#50304435"
+                            BorderBrush="#FF65C98B"
+                            BorderThickness="1"
+                            CornerRadius="6"
+                            Padding="12">
+
+                            <StackPanel Spacing="8">
+
+                                <TextBlock
+                                    Text="Recommendations:"
+                                    FontSize="15"
+                                    FontWeight="SemiBold"
+                                    Foreground="#FF8FFFC0"/>
+
+                                <TextBlock
+                                    Text="- Close unecessary apps"
+                                    FontSize="12"
+                                    Foreground="#FFE2E6ED"
+                                    TextWrapping="Wrap"/>
+
+                                <TextBlock
+                                    Text="- Start with the Low or Medium performance preset"
+                                    FontSize="12"
+                                    Foreground="#FFE2E6ED"
+                                    TextWrapping="Wrap"/>
+
+                                <TextBlock
+                                    Text="- If you experience stutters, Try upping 'VRAM Headroom %' in Settings"
+                                    FontSize="12"
+                                    Foreground="#FFE2E6ED"
+                                    TextWrapping="Wrap"/>
+
+                            </StackPanel>
+
+                        </Border>
+
+                    </StackPanel>
+
+                </ScrollViewer>
+
+                <!-- ====================================================== -->
+                <!-- Setup navigation and progress -->
+                <!-- ====================================================== -->
+
+                <StackPanel
+                    Grid.Row="2"
+                    Spacing="6">
+
+                    <!-- Status message -->
+                    <TextBlock
+                        Text="{Binding SetupStatusText}"
+                        IsVisible="{Binding HasSetupStatus}"
+                        FontSize="11"
+                        Foreground="#FFFFA6A6"
+                        TextWrapping="Wrap"/>
+
+                    <!-- Setup progress -->
+                    <ProgressBar
+                        Height="9"
+                        Minimum="0"
+                        Maximum="100"
+                        Value="{Binding SetupProgress}"
+                        Foreground="{StaticResource GreenMetricBrush}"
+                        Background="#FF20252F"
+                        CornerRadius="4"/>
+
+                    <!-- ====================================================== -->
+                    <!-- Setup navigation buttons -->
+                    <!-- ====================================================== -->
+
+                    <Grid
+                        ColumnDefinitions="*,Auto"
+                        ColumnSpacing="10"
+                        MinHeight="30">
+
+                        <!-- Step counter -->
+                        <TextBlock
+                            Grid.Column="0"
+                            Text="{Binding SetupStepText}"
+                            FontSize="12"
+                            Foreground="{StaticResource MutedTextBrush}"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"/>
+
+                        <!-- Finish button for Performance Preset page -->
+                        <Button
+                            Grid.Column="1"
+                            Classes="primaryButton"
+                            Classes.waiting="{Binding IsSetupFinishing}"
+                            IsEnabled="{Binding !IsSetupFinishing}"
+                            IsVisible="{Binding IsSetupPresetPageVisible}"
+                            Height="30"
+                            MinWidth="76"
+                            Padding="12,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Command="{Binding FinishSetupCommand}">
+
+                            <TextBlock
+                                Classes="shadowText"
+                                Text="{Binding SetupFinishText}"
+                                FontSize="13"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Button>
+
+                        <!-- Motion Smoothing buttons -->
+                        <StackPanel
+                            Grid.Column="1"
+                            Orientation="Horizontal"
+                            Spacing="8"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            IsVisible="{Binding IsSetupMotionSmoothingPageVisible}">
+
+                            <!-- Keep enabled -->
+                            <Button
+                                Classes="glassButton"
+                                Height="30"
+                                MinWidth="112"
+                                Padding="8,0"
+                                IsEnabled="{Binding !IsMotionSmoothingChangePending}"
+                                Command="{Binding KeepMotionSmoothingEnabledCommand}">
+
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="Keep It Enabled"
+                                    FontSize="12"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+
+                            </Button>
+
+                            <!-- Disable -->
+                            <Button
+                                Classes="primaryButton"
+                                Classes.waiting="{Binding IsMotionSmoothingChangePending}"
+                                Height="30"
+                                MinWidth="82"
+                                Padding="8,0"
+                                IsEnabled="{Binding !IsMotionSmoothingChangePending}"
+                                Command="{Binding DisableMotionSmoothingCommand}">
+
+                                <TextBlock
+                                    Classes="shadowText"
+                                    Text="Disable It"
+                                    FontSize="12"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+
+                            </Button>
+
+                        </StackPanel>
+
+                        <!-- ====================================================== -->
+                        <!-- Low VRAM Warning Finish Button -->
+                        <!-- ====================================================== -->
+
+                        <Button
+                            Grid.Column="1"
+                            Classes="primaryButton"
+                            IsVisible="{Binding IsSetupLowVramPageVisible}"
+                            Height="30"
+                            MinWidth="90"
+                            Padding="12,0"
+                            HorizontalAlignment="Right"
+                            VerticalAlignment="Center"
+                            Command="{Binding CompleteLowVramSetupCommand}">
+
+                            <TextBlock
+                                Classes="shadowText"
+                                Text="Finish"
+                                FontSize="13"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"/>
+
+                        </Button>
+
+                    </Grid>
+
+                </StackPanel>
+
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

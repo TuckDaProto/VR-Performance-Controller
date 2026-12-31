@@ -1,0 +1,20 @@
+# Default text handling
+* text=auto
+
+# Linux shell scripts must use LF
+*.sh text eol=lf
+
+# CMake files
+CMakeLists.txt text eol=lf
+*.cmake text eol=lf
+
+# C++ source
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.h text eol=lf
+
+# C# source
+*.cs text eol=lf
+
+# Avalonia
+*.axaml text eol=lf
