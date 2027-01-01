@@ -1,23 +1,25 @@
 # What is VRPC?
 
-VRPC is a Dynamic Resolution program for VR! Basically, You choose a framerate that you want VR to run at, And VRPC's main job is to make sure you're getting close to that framerate at all times whilst keeping the graphics at a reasonable quality; The way it achieves this is mostly by changing your resolution as you play.
+VRPC is a Dynamic Resolution program for VR! Basically, You choose a framerate that you want VR to run at, And VRPC's main job is to make sure you're getting close to that framerate at all times whilst keeping the graphics at a reasonable quality.
 
 ## Compatibility
 
-This only works with SteamVR currently, Which means this won't work if you're using software such as WiVRn to connect your headset to your PC unfortunately. That said, Here's some softwares that are confirmed to work with this:
+This only works with SteamVR currently, Which means this unfortunately won't work if you're using software such as WiVRn to connect your headset to your PC. That said, Here's some softwares that are confirmed to work with this:
 
 - SteamLink (duh)
 - ALVR
 - Virtual Desktop
 - Meta Horizon Link (If using it with SteamVR)
 
-Also, Game compatiblity is spotty right now, Since I've mainly only been testing this in VRChat to get it working. If you issues in other games, Or find ones that VRPC doesn't work in, Let me know!
+Also, Game compatiblity is spotty right now, Since I've mainly only been testing this in VRChat to get it working (Worst case scenario I guess). If you find issues in other games, Or find ones that VRPC doesn't work in, Let me know!
 
 # Features
 
-## Modes
+(Come back to this section if you're unsure about something in the software)
 
-When you launch VRPC, You might notice a colored bar that says something like "Mode: SteamVR Menu" or "Mode: Normal". The next thing you might find is that this can't be changed for some reason.
+## --Modes--
+
+When you launch VRPC, You might notice a colored bar at the top that says something like "Mode: SteamVR Menu" or "Mode: Normal". The next thing you might find is that this can't be changed for some reason.
 
 Don't worry, This doesn't mean VRPC is broken; In fact, If these modes didn't exist, VRPC would be MUCH morse of an experience to use. Let me explain how they work:
 
@@ -45,7 +47,7 @@ This shows up when you have your SteamVR menu open, And VRPC will simply stop ch
 
 If VRPC detects that you're in a loading screen, This mode enables and VRPC will not only stop resolution changes, But will also keep your resolution at something conservative so that you don't lag once you finally load in.
 
-## Performance Stats
+## --Performance Stats--
 
 In the main section of the UI, There's some colored progress bars that show a few performance metrics to help you understand what's happening better; And you can change what's shown by clicking on one of the bars. Here's what they do:
 
@@ -67,10 +69,10 @@ You've heard of stuff like "720p", "1080p", And "1440p" Right? This works exactl
 
 This is the actual metric that SteamVR uses, And I wish it didn't because:
 
-1- The same percent can mean different things on different PCs
-2- The same percent can mean different things on different headsets
-3- The same percent can mean different things on different VR softwares
-4- The same percent can mean different things with different streaming settings
+- The same percent can mean different things on different PCs
+- The same percent can mean different things on different headsets
+- The same percent can mean different things on different VR softwares
+- The same percent can mean different things with different streaming settings
 (Basically, It's tough to troubleshoot other people's VR setups when they tell me a percentage that could mean literally anything)
 
 Anyway, This is [Current Resolution's Pixel Count]/[Default Resolution's Pixel Count] as a %, With the default resolution being usually either your headset's "native" resolution or the current streaming resolution of whatever VR software you're using (For Virtual Desktop and ALVR this is controlled by the graphics quality you've set, With Godlike/Extreme being the highest)
@@ -83,7 +85,7 @@ This is [Current GPU Memory Used]/[Total GPU Mamory Avaliable] as a percent. Res
 
 This is the calculated max resolution that VRPC thinks can comfortably fit in your VRAM at any given time, Measured in vertical pixels.
 
-## Settings
+## --Settings--
 
 ### Performance Preset
 
