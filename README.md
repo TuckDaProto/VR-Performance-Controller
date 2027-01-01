@@ -15,7 +15,7 @@ Also, Game compatiblity is spotty right now, Since I've mainly only been testing
 
 # Content
 
-(Come back to this section if you're unsure about something in the software)
+(Come back to this section later if you're unsure about something in the software)
 
 ### AI Disclaimer
 
