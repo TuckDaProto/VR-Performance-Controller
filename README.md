@@ -19,7 +19,7 @@ Also, Game compatiblity is spotty right now, Since I've mainly only been testing
 
 ### AI Disclaimer
 
-While the UI and way VRPC functions was by-and-large designed by me, Much of the code was created with AI, So...  Some of the code files are probably still a bit messy.
+While the UI and way VRPC functions was by-and-large designed by me, Much of the code was created with AI, So some of the code files are probably still a bit messy.
 
 ## --Modes--
 <img width="476" height="131" alt="Screenshot 2027-01-01 001031" src="https://github.com/user-attachments/assets/e14b79fc-7c9a-426c-b6de-a7079ae7554a" />
