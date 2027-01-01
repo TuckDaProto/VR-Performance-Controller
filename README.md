@@ -13,16 +13,20 @@ This only works with SteamVR currently, Which means this unfortunately won't wor
 
 Also, Game compatiblity is spotty right now, Since I've mainly only been testing this in VRChat to get it working (Worst case scenario I guess). If you find issues in other games, Or find ones that VRPC doesn't work in, Let me know!
 
-# Features
+# Content
 
 (Come back to this section if you're unsure about something in the software)
+
+### AI Disclaimer
+
+While the UI and way VRPC functions was by-and-large designed by me, Much of the code was created with AI, So...  Some of the code files are probably still a bit messy.
 
 ## --Modes--
 <img width="476" height="131" alt="Screenshot 2027-01-01 001031" src="https://github.com/user-attachments/assets/e14b79fc-7c9a-426c-b6de-a7079ae7554a" />
 
 When you launch VRPC, You might notice a colored bar at the top that says something like "Mode: SteamVR Menu" or "Mode: Normal". The next thing you might find is that this can't be changed for some reason.
 
-Don't worry, This doesn't mean VRPC is broken; In fact, If these modes didn't exist, VRPC would be MUCH morse of an experience to use. Let me explain how they work:
+Don't worry, This doesn't mean VRPC is broken; In fact, If these modes didn't exist, VRPC would be MUCH worse of an experience to use. Let me explain how they work:
 
 ### Mode: Normal
 
@@ -34,7 +38,7 @@ This kicks in whenever VRPC thinks you're significantly "CPU-Bottlenecked", Mean
 
 ### Mode: Visual Balance
 
-Sometimes, VRPC might have to go to a very low resolution to hit your FPS target. Since that isn't ideal in most circumstances, VRPC will stick to a slightly higher resolution (1200p by default) unless that would make your GPU go under 25-ish FPS. You can tell this is happening when this mode activates.
+Sometimes, VRPC might have to go to a very low resolution to hit your FPS target. Since that isn't ideal in most circumstances, VRPC will stick to a slightly higher resolution (1200p by default) unless that would make your GPU go under 25-ish FPS. You can tell that that's happening when this mode shows up.
 
 ### Mode: VRAM Limited
 
@@ -51,11 +55,11 @@ If VRPC detects that you're in a loading screen, This mode enables and VRPC will
 ## --Performance Stats--
 <img width="475" height="191" alt="Screenshot 2027-01-01 001120" src="https://github.com/user-attachments/assets/97e6552b-613d-427f-951b-ff5c25b823d3" />
 
-In the main section of the UI, There's some colored progress bars that show a few performance metrics to help you understand what's happening better; And you can change what's shown by clicking on one of the bars. Here's what they do:
+In the main section of the UI, There's some colored progress bars that show a few performance metrics to help you understand what's happening better; And you can change what's shown by clicking on one of the bars! Here's what they do:
 
 ### Estimated Framerate (?? FPS)
 
-This shows what VRPC thinks your framerate is, But not necessarily what it actually is. The reason why is because for the life of me I couldn't find a way to grab the actual displayed framerate (OpenVR supposedly exposes it, But in practice the data is very innaccurate) 
+This shows what VRPC thinks your framerate is, But not necessarily what it actually is. The reason for that is because for the life of me I couldn't find a way to grab the actual displayed framerate in VR (OpenVR supposedly exposes it, But in practice the data is very innaccurate) 
 
 Anyway, In my testing, As long as you aren't trying to use Motion Smoothing/Syncrhonous Spacewarp, It should be pretty accurate. The way I got this to work was by running the GPU and CPU render times through an algoritim I derived from doing some Linear Regression
 
@@ -65,7 +69,7 @@ Anyway, In my testing, As long as you aren't trying to use Motion Smoothing/Sync
 
 ### Resolution (????p)
 
-You've heard of stuff like "720p", "1080p", And "1440p" Right? This works exactly the same way, With the number shown being the height of your current render resolution measured in pixels. Your first thought might be that this doesn't work for VR since the screen is a square, But remember: There's TWO screens essentially side-by-side to each other.
+You've heard of stuff like "720p", "1080p", And "1440p" Right? This works exactly the same way, With the number shown being the height of your current render resolution measured in pixels. Your first thought might be that this doesn't work for VR since the screen is a square, But remember - In VR there's two screens, Not just one.
 
 ### Resolution Scale (??%)
 
@@ -75,13 +79,13 @@ This is the actual metric that SteamVR uses, And I wish it didn't because:
 - The same percent can mean different things on different headsets
 - The same percent can mean different things on different VR softwares
 - The same percent can mean different things with different streaming settings
-(Basically, It's tough to troubleshoot other people's VR setups when they tell me a percentage that could mean literally anything)
+- (Basically, It's tough to troubleshoot other people's VR setups when they tell me a percentage that could mean literally anything)
 
 Anyway, This is [Current Resolution's Pixel Count]/[Default Resolution's Pixel Count] as a %, With the default resolution being usually either your headset's "native" resolution or the current streaming resolution of whatever VR software you're using (For Virtual Desktop and ALVR this is controlled by the graphics quality you've set, With Godlike/Extreme being the highest)
 
 ### VRAM Usage (??%)
 
-This is [Current GPU Memory Used]/[Total GPU Mamory Avaliable] as a percent. Resolution changes start getting risky if this is above 90% generally
+This is [Current GPU Memory Used]/[Total GPU Mamory Avaliable] as a percent. From my testing, Resolution changes start getting risky if this is above 85%.
 
 ### Estimated VRAM Limit (????p)
 
@@ -115,7 +119,7 @@ Basically, The larger this value is, The less stutters you'll have while using V
 
 Sometimes, VRPC needs to go to a lower resolution before transitioning to a higher one to prevent VRAM stutters. This is the lowest resolution that VRPC is allowed to go to during these transitions.
 
-Essentially, The lower this is, The more noticeable these transitions can be. That said, the higher this is, The more VRAM headroom it adds, So be careful about turning this up if you don't have much VRAM
+Essentially, The lower this is, The more noticeable these transitions can be. That said, the higher this is, The more VRAM headroom it adds, So be careful about turning this up if you don't have much VRAM.
 
 ### Start with SteamVR
 
@@ -123,7 +127,7 @@ By turning this on, VRPC will automatically open (and close) with SteamVR!
 
 ### Motion Smoothing
 
-Having this turned on changes VRPC's presets to be optimized for use with Motion Smoothing/Syncrhonous SpaceWarp.
+Having this turned on changes VRPC's presets to be optimized for use with Motion Smoothing/Syncrhonous SpaceWarp, Along with enabling the setting in SteamVR. (It is NOT garunteed that that last part will work)
 
 ### Aggressive Mode
 
@@ -143,4 +147,5 @@ VRPC is currently in Beta currently, So the main changes I'll be making from her
 
 - `cross-platform/controller` - Main C++ controller
 - `cross-platform/core` - More C++ controller stuff
+- `cross-platform/third-party` - Other repos VRPC uses
 - `cross-platform/ui` - Avalonia UI code
