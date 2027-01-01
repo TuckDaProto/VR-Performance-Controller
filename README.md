@@ -18,6 +18,7 @@ Also, Game compatiblity is spotty right now, Since I've mainly only been testing
 (Come back to this section if you're unsure about something in the software)
 
 ## --Modes--
+<img width="476" height="131" alt="Screenshot 2027-01-01 001031" src="https://github.com/user-attachments/assets/e14b79fc-7c9a-426c-b6de-a7079ae7554a" />
 
 When you launch VRPC, You might notice a colored bar at the top that says something like "Mode: SteamVR Menu" or "Mode: Normal". The next thing you might find is that this can't be changed for some reason.
 
@@ -48,6 +49,7 @@ This shows up when you have your SteamVR menu open, And VRPC will simply stop ch
 If VRPC detects that you're in a loading screen, This mode enables and VRPC will not only stop resolution changes, But will also keep your resolution at something conservative so that you don't lag once you finally load in.
 
 ## --Performance Stats--
+<img width="475" height="191" alt="Screenshot 2027-01-01 001120" src="https://github.com/user-attachments/assets/97e6552b-613d-427f-951b-ff5c25b823d3" />
 
 In the main section of the UI, There's some colored progress bars that show a few performance metrics to help you understand what's happening better; And you can change what's shown by clicking on one of the bars. Here's what they do:
 
@@ -86,15 +88,16 @@ This is [Current GPU Memory Used]/[Total GPU Mamory Avaliable] as a percent. Res
 This is the calculated max resolution that VRPC thinks can comfortably fit in your VRAM at any given time, Measured in vertical pixels.
 
 ## --Settings--
+<img width="477" height="547" alt="Screenshot 2027-01-01 001159" src="https://github.com/user-attachments/assets/b8c2ef54-551d-4d21-aafb-a860db6a9c83" />
 
 ### Performance Preset
 
 To keep things easy to use, VRPC will ask what Preset you want to use on startup; Here's the main options:
 
-Low - [Refresh Rate] FPS Target
-Medium - 60 FPS Target
-High - 45 FPS Target
-Ultra - 30 FPS Target
+- Low - [Refresh Rate] FPS Target
+- Medium - 60 FPS Target
+- High - 45 FPS Target
+- Ultra - 30 FPS Target
 
 There's also a Custom Preset option in the settings menu if you'd like something more specific. Make sure to use a high refresh rate for the best experience! (some of these framerates will look stutery at lower refresh rates)
 
